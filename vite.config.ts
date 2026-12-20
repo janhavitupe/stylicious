@@ -15,8 +15,6 @@ export default defineConfig({
 	],
 	test: {
 		expect: { requireAssertions: true },
-		// Lets 'npm run test' pass before the first domain tests exist (phase 2).
-		passWithNoTests: true,
 		projects: [
 			{
 				extends: './vite.config.ts',
