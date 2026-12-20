@@ -48,6 +48,15 @@
 		color: var(--note-green);
 	}
 
+	/* Unlocked: a small green pill, centred at the top of the bag. */
+	.nudge.done {
+		justify-self: center;
+		padding: var(--space-2) var(--space-5);
+		border-color: rgb(124 196 155 / 0.7);
+		border-radius: var(--radius-pill);
+		background: rgb(20 40 30 / 0.7);
+	}
+
 	progress {
 		width: 100%;
 		height: 6px;

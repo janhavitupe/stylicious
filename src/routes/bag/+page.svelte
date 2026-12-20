@@ -8,6 +8,7 @@
 	import EmptyBag from '#lib/components/bag/EmptyBag.svelte';
 	import FreeDeliveryNudge from '#lib/components/bag/FreeDeliveryNudge.svelte';
 	import PriceBreakdown from '#lib/components/bag/PriceBreakdown.svelte';
+	import Tote from '#lib/components/bag/Tote.svelte';
 	import ProductCard from '#lib/components/listing/ProductCard.svelte';
 	import VariantSheet from '#lib/components/listing/VariantSheet.svelte';
 	import AnimatedPrice from '#lib/components/ui/AnimatedPrice.svelte';
@@ -18,7 +19,8 @@
 	import { motionMs } from '#lib/utils/motion.ts';
 	import { openWithPhotoTransition } from '#lib/utils/view-transition.ts';
 
-	// Screen 02: Bag. Everything shown here is read from the cart state.
+	// Screen 02: Bag, the items held inside an illustrated tote (Janhavi's mockup).
+	// Everything shown here is read from the cart state.
 
 	const UNDO_MS = 5000;
 
@@ -79,18 +81,20 @@
 
 	<div class="layout">
 		<section class="items" aria-label="Items in your bag">
-			<FreeDeliveryNudge gap={cart.breakdown.freeDeliveryGap} />
-			<ul>
-				{#each cart.lines as line (line.lineId)}
-					<!-- fly out on remove; flip closes the gap the row leaves behind. -->
-					<li
-						animate:flip={{ duration: motionMs(250) }}
-						out:fly={{ x: -40, duration: motionMs(250) }}
-					>
-						<BagItem {line} onremove={remove} onsave={saveForLater} />
-					</li>
-				{/each}
-			</ul>
+			<Tote>
+				<FreeDeliveryNudge gap={cart.breakdown.freeDeliveryGap} />
+				<ul>
+					{#each cart.lines as line (line.lineId)}
+						<!-- fly out on remove; flip closes the gap the row leaves behind. -->
+						<li
+							animate:flip={{ duration: motionMs(250) }}
+							out:fly={{ x: -40, duration: motionMs(250) }}
+						>
+							<BagItem {line} onremove={remove} onsave={saveForLater} />
+						</li>
+					{/each}
+				</ul>
+			</Tote>
 		</section>
 
 		<aside class="summary" aria-labelledby="summary-title">
