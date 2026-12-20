@@ -8,15 +8,37 @@
 	import EmptyBag from '#lib/components/bag/EmptyBag.svelte';
 	import FreeDeliveryNudge from '#lib/components/bag/FreeDeliveryNudge.svelte';
 	import PriceBreakdown from '#lib/components/bag/PriceBreakdown.svelte';
+	import ProductCard from '#lib/components/listing/ProductCard.svelte';
+	import VariantSheet from '#lib/components/listing/VariantSheet.svelte';
 	import AnimatedPrice from '#lib/components/ui/AnimatedPrice.svelte';
 	import Button from '#lib/components/ui/Button.svelte';
-	import type { BagLine } from '#lib/domain/types.ts';
+	import { findProduct } from '#lib/data/catalogue.ts';
+	import type { BagLine, Product } from '#lib/domain/types.ts';
 	import { cart } from '#lib/state/cart.svelte.ts';
 	import { motionMs } from '#lib/utils/motion.ts';
+	import { openWithPhotoTransition } from '#lib/utils/view-transition.ts';
 
 	// Screen 02: Bag. Everything shown here is read from the cart state.
 
 	const UNDO_MS = 5000;
+
+	// The empty bag offers up to three saved pieces to pick up again.
+	let saved = $derived(
+		cart.wishlist
+			.map((id) => findProduct(id))
+			.filter((product): product is Product => product !== undefined)
+			.slice(0, 3)
+	);
+
+	let selected = $state<Product | null>(null);
+	let sheetOpen = $state(false);
+
+	function openVariants(product: Product, from?: HTMLElement) {
+		openWithPhotoTransition(from, () => {
+			selected = product;
+			sheetOpen = true;
+		});
+	}
 
 	function remove(line: BagLine) {
 		const removed = cart.remove(line.lineId);
@@ -40,6 +62,16 @@
 	<p class="visually-hidden" role="status">Loading your bag…</p>
 {:else if cart.lines.length === 0}
 	<EmptyBag />
+	{#if saved.length > 0}
+		<section class="saved" aria-labelledby="saved-title">
+			<h2 id="saved-title" class="saved-title">Or pick up where you left off</h2>
+			<div class="saved-grid">
+				{#each saved as product (product.id)}
+					<ProductCard {product} onselect={openVariants} />
+				{/each}
+			</div>
+		</section>
+	{/if}
 {:else}
 	<h1 class="title">
 		Your bag <span class="count">({cart.count} {cart.count === 1 ? 'item' : 'items'})</span>
@@ -81,7 +113,39 @@
 	</div>
 {/if}
 
+{#if selected}
+	{#key selected.id}
+		<VariantSheet product={selected} bind:open={sheetOpen} />
+	{/key}
+{/if}
+
 <style>
+	.saved {
+		display: grid;
+		gap: var(--space-4);
+		max-width: 720px;
+		margin: 0 auto var(--space-7);
+	}
+
+	.saved-title {
+		font-family: var(--font-display);
+		font-style: italic;
+		font-size: var(--text-lg);
+		text-align: center;
+	}
+
+	/* Centred, so one or two saved pieces do not hug the left. */
+	.saved-grid {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: var(--gutter);
+	}
+
+	.saved-grid > :global(*) {
+		width: clamp(140px, calc((100% - 2 * var(--gutter)) / 3), 220px);
+	}
+
 	.title {
 		margin-bottom: var(--space-5);
 		font-family: var(--font-display);
@@ -98,6 +162,8 @@
 
 	.layout {
 		display: grid;
+		/* minmax(0, …) lets the column shrink to the screen instead of to its widest child. */
+		grid-template-columns: minmax(0, 1fr);
 		gap: var(--space-5);
 		/* Room above the fixed mobile bar so the last card is never hidden. */
 		padding-bottom: 72px;
@@ -165,7 +231,7 @@
 
 	@media (min-width: 1024px) {
 		.layout {
-			grid-template-columns: 3fr 2fr;
+			grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
 			align-items: start;
 			padding-bottom: 0;
 		}

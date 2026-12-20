@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import AdGutters from '#lib/components/listing/AdGutters.svelte';
 	import BestsellerShelf from '#lib/components/listing/BestsellerShelf.svelte';
 	import EmptyResults from '#lib/components/listing/EmptyResults.svelte';
 	import ProductGrid from '#lib/components/listing/ProductGrid.svelte';
@@ -16,6 +17,9 @@
 		type SortKey
 	} from '#lib/domain/listing.ts';
 	import type { Product } from '#lib/domain/types.ts';
+	import { cart } from '#lib/state/cart.svelte.ts';
+	import { ui } from '#lib/state/ui.svelte.ts';
+	import { openWithPhotoTransition } from '#lib/utils/view-transition.ts';
 
 	// Screen 01: Product listing.
 
@@ -29,7 +33,9 @@
 	let selected = $state<Product | null>(null);
 	let sheetOpen = $state(false);
 
-	let visible = $derived(products ? sortProducts(filterProducts(products, filters), sort) : []);
+	let visible = $derived(
+		products ? sortProducts(filterProducts(products, filters, cart.wishlist), sort) : []
+	);
 	let bestsellers = $derived(products ? products.filter((p) => p.bestseller) : []);
 
 	// Visiting /?fail makes the FIRST load fail, to show the error state.
@@ -59,11 +65,26 @@
 		filters = { ...NO_FILTERS, categories: [] };
 	}
 
-	function openVariants(product: Product) {
-		selected = product;
-		sheetOpen = true;
+	function openVariants(product: Product, from?: HTMLElement) {
+		openWithPhotoTransition(from, () => {
+			selected = product;
+			sheetOpen = true;
+		});
 	}
+
+	// The header heart asks for the saved pieces: switch the filter on and
+	// bring the collection into view (once it has loaded).
+	$effect(() => {
+		if (!ui.showSaved || products === null) return;
+		ui.showSaved = false;
+		filters = { ...NO_FILTERS, categories: [], saved: true };
+		requestAnimationFrame(() =>
+			document.getElementById('collection-title')?.scrollIntoView({ block: 'start' })
+		);
+	});
 </script>
+
+<AdGutters />
 
 <section class="hero">
 	<h1>Stylicious<span class="dot" aria-hidden="true">.</span></h1>
@@ -88,7 +109,13 @@
 
 	<section class="collection" aria-labelledby="collection-title">
 		<h2 id="collection-title" class="title">The collection</h2>
-		<SortFilterBar bind:filters bind:sort resultCount={visible.length} onclear={clearFilters} />
+		<SortFilterBar
+			bind:filters
+			bind:sort
+			resultCount={visible.length}
+			savedCount={cart.wishlist.length}
+			onclear={clearFilters}
+		/>
 
 		{#if visible.length === 0}
 			<EmptyResults onclear={clearFilters} />

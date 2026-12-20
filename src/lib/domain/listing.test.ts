@@ -58,6 +58,16 @@ describe('filterProducts', () => {
 		expect(filterProducts(ALL, NO_FILTERS)).toEqual(ALL);
 	});
 
+	it('shows only saved pieces when "saved" is on', () => {
+		const saved = { ...NO_FILTERS, saved: true };
+		expect(ids(filterProducts(ALL, saved, ['coat', 'tee']))).toEqual(['tee', 'coat']);
+		expect(filterProducts(ALL, saved, [])).toEqual([]);
+	});
+
+	it('ignores the wishlist when "saved" is off', () => {
+		expect(filterProducts(ALL, NO_FILTERS, ['coat'])).toEqual(ALL);
+	});
+
 	it('filters by one or more categories', () => {
 		expect(ids(filterProducts(ALL, { ...NO_FILTERS, categories: ['dresses'] }))).toEqual([
 			'wrap-dress'
@@ -128,6 +138,10 @@ describe('sortProducts', () => {
 });
 
 describe('hasActiveFilters', () => {
+	it('counts the saved-only filter as active', () => {
+		expect(hasActiveFilters({ ...NO_FILTERS, saved: true })).toBe(true);
+	});
+
 	it('is false for no filters or a blank search, true otherwise', () => {
 		expect(hasActiveFilters(NO_FILTERS)).toBe(false);
 		expect(hasActiveFilters({ ...NO_FILTERS, query: '   ' })).toBe(false);

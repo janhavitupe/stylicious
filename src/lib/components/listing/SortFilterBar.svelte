@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Search, SlidersHorizontal } from '@lucide/svelte';
+	import { Heart, Search, SlidersHorizontal } from '@lucide/svelte';
 	import Chip from '#lib/components/ui/Chip.svelte';
 	import {
 		BODY_TYPE_LABELS,
@@ -17,10 +17,18 @@
 		filters: ListingFilters;
 		sort: SortKey;
 		resultCount: number;
+		/** How many pieces are on the wishlist, for the "Saved" chip. */
+		savedCount: number;
 		onclear: () => void;
 	}
 
-	let { filters = $bindable(), sort = $bindable(), resultCount, onclear }: Props = $props();
+	let {
+		filters = $bindable(),
+		sort = $bindable(),
+		resultCount,
+		savedCount,
+		onclear
+	}: Props = $props();
 
 	// On phones the chip groups fold away behind a "Filters" button; on desktop
 	// they are always shown (see the media query), so this only matters below 1024px.
@@ -130,6 +138,12 @@
 	<div class="status">
 		<!-- Announced when filters change, so screen-reader users hear the effect. -->
 		<p aria-live="polite">{resultCount} {resultCount === 1 ? 'piece' : 'pieces'}</p>
+		{#if savedCount > 0 || filters.saved}
+			<Chip selected={filters.saved} onclick={() => (filters.saved = !filters.saved)}>
+				<Heart size={16} aria-hidden="true" fill={filters.saved ? 'currentColor' : 'none'} />
+				Saved ({savedCount})
+			</Chip>
+		{/if}
 		{#if hasActiveFilters(filters)}
 			<button type="button" class="clear" onclick={onclear}>Clear filters</button>
 		{/if}
@@ -249,10 +263,15 @@
 
 	.status {
 		display: flex;
+		flex-wrap: wrap;
 		align-items: center;
-		justify-content: space-between;
+		gap: var(--space-2);
 		font-size: var(--text-sm);
 		color: var(--cream-muted);
+	}
+
+	.status p {
+		margin-right: auto;
 	}
 
 	.clear {

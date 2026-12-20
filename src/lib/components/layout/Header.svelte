@@ -1,8 +1,20 @@
 <script lang="ts">
+	import { Heart } from '@lucide/svelte';
 	import { resolve } from '$app/paths';
+	import { ui } from '#lib/state/ui.svelte.ts';
 	import BagBadge from './BagBadge.svelte';
 
-	let { title, bagCount }: { title: string | null; bagCount: number } = $props();
+	interface Props {
+		title: string | null;
+		bagCount: number;
+		wishlistCount: number;
+	}
+
+	let { title, bagCount, wishlistCount }: Props = $props();
+
+	let wishLabel = $derived(
+		wishlistCount === 0 ? 'Wishlist, nothing saved yet' : `Wishlist, ${wishlistCount} saved`
+	);
 </script>
 
 <header class="header">
@@ -16,7 +28,19 @@
 		{/if}
 
 		<div class="actions">
-			<!-- The wishlist icon joins here once the wishlist (a nice-to-have) exists. -->
+			<!-- The wishlist is the listing's "Saved" filter: the heart opens the
+			     listing with it switched on. -->
+			<a
+				class={['icon', { saved: wishlistCount > 0 }]}
+				href={resolve('/')}
+				aria-label={wishLabel}
+				onclick={() => (ui.showSaved = true)}
+			>
+				<Heart size={22} aria-hidden="true" fill={wishlistCount > 0 ? 'currentColor' : 'none'} />
+				{#if wishlistCount > 0}
+					<span class="count" aria-hidden="true">{wishlistCount}</span>
+				{/if}
+			</a>
 			<BagBadge count={bagCount} />
 		</div>
 	</div>
@@ -70,6 +94,42 @@
 		display: flex;
 		align-items: center;
 		gap: var(--space-1);
+	}
+
+	.icon {
+		position: relative;
+		display: grid;
+		place-items: center;
+		width: var(--tap-target);
+		height: var(--tap-target);
+		border-radius: var(--radius-pill);
+		color: var(--cream);
+	}
+
+	.icon:hover {
+		background: var(--surface-raised);
+	}
+
+	/* Something saved: a coral heart, so the cream count badge stands apart. */
+	.icon.saved {
+		color: var(--coral);
+	}
+
+	.count {
+		position: absolute;
+		top: 4px;
+		right: 2px;
+		display: grid;
+		place-items: center;
+		min-width: 18px;
+		height: 18px;
+		padding: 0 5px;
+		border-radius: var(--radius-pill);
+		background: var(--cream);
+		color: var(--night);
+		font-size: var(--text-xs);
+		font-weight: 800;
+		line-height: 1;
 	}
 
 	@media (min-width: 1024px) {

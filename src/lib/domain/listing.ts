@@ -48,13 +48,16 @@ export interface ListingFilters {
 	bodyType: BodyType | null;
 	priceBand: PriceBand | null;
 	query: string;
+	/** Only pieces saved to the wishlist (the header heart turns this on). */
+	saved: boolean;
 }
 
 export const NO_FILTERS: ListingFilters = {
 	categories: [],
 	bodyType: null,
 	priceBand: null,
-	query: ''
+	query: '',
+	saved: false
 };
 
 export function hasActiveFilters(filters: ListingFilters): boolean {
@@ -62,16 +65,25 @@ export function hasActiveFilters(filters: ListingFilters): boolean {
 		filters.categories.length > 0 ||
 		filters.bodyType !== null ||
 		filters.priceBand !== null ||
-		filters.query.trim() !== ''
+		filters.query.trim() !== '' ||
+		filters.saved
 	);
 }
 
-/** Different filter types combine with AND: a pear-shape dress under ₹2,500. */
-export function filterProducts(products: Product[], filters: ListingFilters): Product[] {
+/**
+ * Different filter types combine with AND: a pear-shape dress under ₹2,500.
+ * `wishlist` holds the saved product ids, used when `filters.saved` is on.
+ */
+export function filterProducts(
+	products: Product[],
+	filters: ListingFilters,
+	wishlist: readonly string[] = []
+): Product[] {
 	const query = filters.query.trim().toLowerCase();
 	const band = filters.priceBand ? PRICE_BANDS[filters.priceBand] : null;
 
 	return products.filter((product) => {
+		if (filters.saved && !wishlist.includes(product.id)) return false;
 		if (filters.categories.length > 0 && !filters.categories.includes(product.category)) {
 			return false;
 		}

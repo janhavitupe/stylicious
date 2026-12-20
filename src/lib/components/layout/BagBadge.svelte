@@ -1,19 +1,29 @@
 <script lang="ts">
 	import { ShoppingBag } from '@lucide/svelte';
+	import { untrack } from 'svelte';
 	import { resolve } from '$app/paths';
+	import { whenLanded } from '#lib/utils/fly-to-bag.ts';
 
 	let { count }: { count: number } = $props();
+
+	// The number on the badge waits for anything flying into the bag to land,
+	// so the pop happens on arrival. Screen readers get the new count at once.
+	let shown = $state(untrack(() => count));
+	$effect(() => {
+		const next = count;
+		void whenLanded().then(() => (shown = next));
+	});
 
 	// "Bag, 1 item" / "Bag, 3 items": the full phrase is what screen readers hear.
 	let label = $derived(`Bag, ${count} ${count === 1 ? 'item' : 'items'}`);
 </script>
 
-<a class="bag" href={resolve('/bag')} aria-label={label}>
+<a class="bag" href={resolve('/bag')} aria-label={label} data-bag-target>
 	<ShoppingBag size={22} strokeWidth={2} aria-hidden="true" />
-	{#if count > 0}
+	{#if shown > 0}
 		<!-- {#key} re-creates the badge when the count changes, which replays the pop. -->
-		{#key count}
-			<span class="badge" aria-hidden="true">{count}</span>
+		{#key shown}
+			<span class="badge" aria-hidden="true">{shown}</span>
 		{/key}
 	{/if}
 </a>
