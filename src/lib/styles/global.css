@@ -243,3 +243,33 @@ p {
 		scroll-behavior: auto !important;
 	}
 }
+
+/* ---------- Print (the Success page's "Download receipt") ----------
+ * Black on white, no grid, no header, footer, toasts or buttons. */
+@media print {
+	*,
+	*::before,
+	*::after {
+		background: transparent !important;
+		color: #000 !important;
+		box-shadow: none !important;
+	}
+
+	/* The page itself must turn white too, or the dark canvas shows through. */
+	html,
+	body {
+		background: #fff !important;
+	}
+
+	header,
+	footer,
+	.skip-link,
+	.no-print,
+	[data-sonner-toaster] {
+		display: none !important;
+	}
+
+	main {
+		padding: 0 !important;
+	}
+}
