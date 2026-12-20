@@ -21,7 +21,7 @@
 	const TITLES: Record<string, string> = {
 		'/bag': 'Bag',
 		'/coupons': 'Coupons',
-		'/checkout': 'Payment'
+		'/checkout': 'Order summary'
 	};
 
 	let title = $derived.by(() => {

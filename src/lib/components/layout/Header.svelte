@@ -82,10 +82,25 @@
 	}
 
 	.title {
+		min-width: 0;
+		overflow: hidden;
 		font-family: var(--font-display);
 		font-style: italic;
 		font-size: var(--text-lg);
+		text-align: center;
+		text-overflow: ellipsis;
 		white-space: nowrap;
+	}
+
+	/* Narrow phones: the side columns take what they need and the title gives way. */
+	@media (max-width: 420px) {
+		.inner {
+			grid-template-columns: auto minmax(0, 1fr) auto;
+		}
+
+		.title {
+			font-size: var(--text-md);
+		}
 	}
 
 	.actions {

@@ -3,6 +3,7 @@
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import AddressSection from '#lib/components/checkout/AddressSection.svelte';
+	import Bill from '#lib/components/checkout/Bill.svelte';
 	import MobilePayBar from '#lib/components/checkout/MobilePayBar.svelte';
 	import OrderSummary from '#lib/components/checkout/OrderSummary.svelte';
 	import PayButton from '#lib/components/checkout/PayButton.svelte';
@@ -16,9 +17,10 @@
 	import { payHint, paymentLabel } from '#lib/utils/checkout-copy.ts';
 
 	/*
-	 * Screen 04: Checkout and payment. Calm and quiet: where to deliver, how to
-	 * pay, and the amount always in view. Totals come from the cart, exactly as
-	 * on the bag.
+	 * Screen 04: Checkout and payment, printed on a ₹500 note (Janhavi's
+	 * mockup). Everything (the order, the totals, the address, the payment
+	 * method and Pay) sits on the note, which scrolls inside a fixed window
+	 * while its paper repeats. Totals come from the cart, exactly as on the bag.
 	 */
 
 	/** How long the mocked payment "takes". */
@@ -104,27 +106,31 @@
 {#if !cart.ready || cart.lines.length === 0}
 	<p class="visually-hidden" role="status">Loading checkout…</p>
 {:else}
-	<h1 class="title">Checkout</h1>
+	<h1 class="visually-hidden">Checkout</h1>
 
-	<div class="layout">
-		<div class="steps">
-			<AddressSection />
-			<form id="pay-form" novalidate onsubmit={pay}>
-				<PaymentMethods amountPayable={amount} />
-			</form>
-		</div>
-
-		<aside class="panel" aria-labelledby="summary-title">
-			<h2 id="summary-title" class="panel-title">Order summary</h2>
+	<Bill>
+		<section class="block" aria-labelledby="summary-title">
+			<h2 id="summary-title" class="visually-hidden">Your order</h2>
 			<OrderSummary
 				lines={cart.lines}
 				breakdown={cart.breakdown}
 				couponCode={cart.appliedCoupon?.code ?? null}
 				count={cart.count}
 			/>
+		</section>
+
+		<div class="flourish" aria-hidden="true"></div>
+		<AddressSection />
+
+		<div class="flourish" aria-hidden="true"></div>
+		<form id="pay-form" novalidate onsubmit={pay}>
+			<PaymentMethods amountPayable={amount} />
+		</form>
+
+		<div class="desktop-only">
 			<PayButton id="pay-desktop" {amount} {hint} processing={status !== 'idle'} />
-		</aside>
-	</div>
+		</div>
+	</Bill>
 
 	<MobilePayBar {amount} {hint}>
 		{#snippet summary()}
@@ -151,55 +157,23 @@
 {/if}
 
 <style>
-	.title {
-		margin-bottom: var(--space-5);
-		font-family: var(--font-display);
-		font-style: italic;
-		font-size: var(--text-xl);
+	/* An engraved divider between the printed sections. */
+	.flourish {
+		height: 14px;
+		background:
+			radial-gradient(circle, #2e4a33 3px, transparent 3.5px) center / 14px 14px no-repeat,
+			linear-gradient(#2e4a33, #2e4a33) center / 100% 1px no-repeat;
+		opacity: 0.7;
 	}
 
-	.layout {
-		display: grid;
-		gap: var(--space-5);
-		/* Room above the fixed mobile pay bar (and its hint line). */
-		padding-bottom: 112px;
-	}
-
-	.steps {
-		display: grid;
-		gap: var(--space-5);
-		align-content: start;
-	}
-
-	/* On phones the summary lives in the pay bar's sheet. */
-	.panel {
+	/* Phones pay from the pinned bar; the note's own Pay button is for wider screens. */
+	.desktop-only {
 		display: none;
 	}
 
 	@media (min-width: 1024px) {
-		.layout {
-			grid-template-columns: minmax(0, 62fr) minmax(0, 38fr);
-			align-items: start;
-			padding-bottom: 0;
-		}
-
-		.panel {
-			position: sticky;
-			top: calc(var(--header-height) + var(--space-5));
-			display: grid;
-			gap: var(--space-4);
-			padding: var(--space-5);
-			border: 1px solid var(--line);
-			border-radius: var(--radius-card);
-			background: var(--surface);
-		}
-
-		.panel-title {
-			font-size: var(--text-xs);
-			font-weight: 700;
-			letter-spacing: 0.08em;
-			text-transform: uppercase;
-			color: var(--cream-muted);
+		.desktop-only {
+			display: block;
 		}
 	}
 </style>
