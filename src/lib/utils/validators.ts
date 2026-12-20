@@ -59,3 +59,63 @@ export const SavedCartSchema = z.object({
 	appliedCode: z.string().nullable(),
 	wishlist: z.array(z.string())
 });
+
+export const AddressSchema = z.object({
+	id: z.string().min(1),
+	label: z.enum(['home', 'work']),
+	name: z.string().min(1),
+	mobile: z.string().regex(/^\d{10}$/),
+	pin: z.string().regex(/^\d{6}$/),
+	line1: z.string().min(1),
+	line2: z.string().min(1),
+	city: z.string().min(1),
+	state: z.string().min(1)
+});
+
+/**
+ * What checkout remembers between visits: addresses and the last method that
+ * paid successfully. Card numbers, CVVs and UPI IDs are never saved.
+ */
+export const SavedCheckoutSchema = z.object({
+	addresses: z.array(AddressSchema),
+	selectedAddressId: z.string().nullable(),
+	lastMethod: z.enum(['upi', 'card', 'netbanking', 'cod']).nullable()
+});
+
+const PriceBreakdownSchema = z.object({
+	totalMRP: rupees,
+	productDiscount: rupees,
+	subtotal: rupees,
+	couponDiscount: rupees,
+	afterCoupon: rupees,
+	deliveryFee: rupees,
+	amountPayable: rupees,
+	youSave: rupees,
+	freeDeliveryGap: rupees
+});
+
+/** The last placed order, so a refresh of the Success page still shows the receipt. */
+export const OrderSchema = z.object({
+	id: z.string().regex(/^QK-[0-9A-F]{6}$/),
+	placedAt: z.iso.datetime(),
+	lines: z
+		.array(
+			z.object({
+				productId: z.string(),
+				brand: z.string(),
+				name: z.string(),
+				colour: z.string(),
+				size: SizeSchema,
+				qty: z.number().int().positive(),
+				price: rupees,
+				image: z.string(),
+				imageAlt: z.string()
+			})
+		)
+		.min(1),
+	breakdown: PriceBreakdownSchema,
+	couponCode: z.string().nullable(),
+	paymentLabel: z.string().min(1),
+	address: AddressSchema,
+	deliveryBy: z.iso.datetime()
+});

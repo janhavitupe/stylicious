@@ -143,3 +143,26 @@ export type PaymentSelection =
 	| { method: 'card'; card: CardDetails }
 	| { method: 'netbanking'; bankId: string | null }
 	| { method: 'cod' };
+
+// ---------- Address ----------
+
+export type AddressLabel = 'home' | 'work';
+
+export interface AddressDraft {
+	label: AddressLabel;
+	name: string;
+	/** 10 digits, no +91. */
+	mobile: string;
+	/** 6-digit Indian PIN code. */
+	pin: string;
+	/** Flat / house number and building. */
+	line1: string;
+	/** Area / street. */
+	line2: string;
+	city: string;
+	state: string;
+}
+
+export interface Address extends AddressDraft {
+	id: string;
+}
