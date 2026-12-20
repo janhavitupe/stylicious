@@ -31,6 +31,7 @@ const SHIRT: Product = {
 		{ size: 'M', stock: 3 },
 		{ size: 'XL', stock: 0 }
 	],
+	bodyTypes: ['rectangle'],
 	bestseller: false
 };
 

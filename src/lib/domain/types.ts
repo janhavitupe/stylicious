@@ -13,6 +13,13 @@ export type Rupees = number;
 
 export type Category = 'dresses' | 'tops' | 'bottoms' | 'outerwear' | 'accessories';
 
+/**
+ * Body shapes a piece is cut to flatter, for the "Flatters my shape" filter.
+ * These are the five shapes most fashion guides use; a product lists every
+ * shape it suits, and accessories list all five.
+ */
+export type BodyType = 'hourglass' | 'pear' | 'apple' | 'rectangle' | 'inverted-triangle';
+
 export type Size = 'XS' | 'S' | 'M' | 'L' | 'XL' | 'XXL' | 'ONE';
 
 export interface Colour {
@@ -39,6 +46,7 @@ export interface Product {
 	imageAlt: string;
 	colours: Colour[];
 	sizes: SizeStock[];
+	bodyTypes: BodyType[];
 	bestseller: boolean;
 }
 

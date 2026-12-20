@@ -11,6 +11,14 @@ const rupees = z.number().int().nonnegative();
 
 export const SizeSchema = z.enum(['XS', 'S', 'M', 'L', 'XL', 'XXL', 'ONE']);
 
+export const BodyTypeSchema = z.enum([
+	'hourglass',
+	'pear',
+	'apple',
+	'rectangle',
+	'inverted-triangle'
+]);
+
 export const ProductSchema = z.object({
 	id: z.string().min(1),
 	brand: z.string().min(1),
@@ -22,6 +30,7 @@ export const ProductSchema = z.object({
 	imageAlt: z.string().min(1),
 	colours: z.array(z.object({ id: z.string(), name: z.string(), hex: z.string() })).min(1),
 	sizes: z.array(z.object({ size: SizeSchema, stock: z.number().int().nonnegative() })).min(1),
+	bodyTypes: z.array(BodyTypeSchema).min(1),
 	bestseller: z.boolean()
 });
 

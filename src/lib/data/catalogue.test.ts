@@ -33,6 +33,18 @@ describe('products.json', () => {
 	});
 });
 
+describe('body types', () => {
+	it('gives every shape at least 3 clothing items, not just accessories', () => {
+		const shapes = ['hourglass', 'pear', 'apple', 'rectangle', 'inverted-triangle'] as const;
+		for (const shape of shapes) {
+			const clothes = PRODUCTS.filter(
+				(p) => p.category !== 'accessories' && p.bodyTypes.includes(shape)
+			);
+			expect(clothes.length, shape).toBeGreaterThanOrEqual(3);
+		}
+	});
+});
+
 describe('coupons.json', () => {
 	it('has at least 5 coupons with unique codes', () => {
 		expect(COUPONS.length).toBeGreaterThanOrEqual(5);
