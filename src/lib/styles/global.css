@@ -104,6 +104,135 @@ p {
 	top: var(--space-2);
 }
 
+/* ---------- Sheets (checkout dialogs) ----------
+ * A bottom sheet on phones, a centred panel from 768px. Bits UI dialogs take
+ * these as class names, so they live here rather than in one component. */
+.sheet-overlay {
+	position: fixed;
+	inset: 0;
+	z-index: 80;
+	background: rgb(0 0 0 / 65%);
+	animation: fade-in var(--dur-base) var(--ease-out);
+}
+
+.sheet {
+	position: fixed;
+	inset: auto 0 0 0;
+	z-index: 90;
+	max-height: 92dvh;
+	overflow-y: auto;
+	padding: var(--space-5) var(--gutter) var(--space-6);
+	border-top: 1px solid var(--line);
+	border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
+	background: var(--surface);
+	color: var(--cream);
+	animation: slide-up var(--dur-slow) var(--ease-out);
+}
+
+@media (min-width: 768px) {
+	.sheet {
+		inset: 50% auto auto 50%;
+		width: min(560px, calc(100vw - 48px));
+		padding: var(--space-6);
+		border: 1px solid var(--line);
+		border-radius: var(--radius-sheet);
+		transform: translate(-50%, -50%);
+		animation: fade-in var(--dur-base) var(--ease-out);
+	}
+}
+
+.sheet-head {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: var(--space-4);
+	margin-bottom: var(--space-4);
+}
+
+.sheet-title {
+	margin: 0;
+	font-family: var(--font-display);
+	font-style: italic;
+	font-size: var(--text-xl);
+}
+
+.sheet-close {
+	display: grid;
+	flex: none;
+	place-items: center;
+	width: var(--tap-target);
+	height: var(--tap-target);
+	border: 0;
+	border-radius: var(--radius-pill);
+	background: var(--surface-raised);
+	color: var(--cream);
+	cursor: pointer;
+}
+
+@keyframes fade-in {
+	from {
+		opacity: 0;
+	}
+}
+
+@keyframes slide-up {
+	from {
+		transform: translateY(100%);
+	}
+}
+
+/* ---------- Form fields (checkout) ---------- */
+.field {
+	display: grid;
+	gap: var(--space-1);
+	align-content: start;
+}
+
+.field label {
+	font-size: var(--text-sm);
+	font-weight: 600;
+}
+
+.field input,
+.field select {
+	width: 100%;
+	min-height: var(--tap-target);
+	padding: 0 var(--space-3);
+	border: 1px solid var(--line);
+	border-radius: var(--radius-input);
+	background: var(--night);
+	color: var(--cream);
+	font-variant-numeric: tabular-nums;
+}
+
+.field input::placeholder {
+	color: var(--cream-muted);
+}
+
+.field input:hover,
+.field select:hover {
+	border-color: var(--cream-muted);
+}
+
+.field [aria-invalid='true'] {
+	border-color: var(--coral);
+}
+
+.field-hint {
+	color: var(--cream-muted);
+	font-size: var(--text-xs);
+}
+
+/* Empty while the field is fine; kept in the page so the live region is ready. */
+.field-error {
+	color: var(--coral-ink);
+	font-size: var(--text-sm);
+}
+
+.field-error:empty {
+	display: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
 	*,
 	*::before,
