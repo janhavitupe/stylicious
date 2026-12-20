@@ -5,7 +5,11 @@
 	import '#lib/styles/tokens.css';
 	import '#lib/styles/global.css';
 
+	import { onMount } from 'svelte';
+	import { Toaster, toast } from 'svelte-sonner';
 	import { page } from '$app/state';
+	import { cart } from '#lib/state/cart.svelte.ts';
+	import { formatINR } from '#lib/utils/format.ts';
 	import favicon from '#lib/assets/favicon.svg';
 	import Header from '#lib/components/layout/Header.svelte';
 	import Footer from '#lib/components/layout/Footer.svelte';
@@ -26,8 +30,24 @@
 		return TITLES[path] ?? null;
 	});
 
-	// TODO(phase 3): read the live count from the cart state module.
-	let bagCount = 0;
+	// Load the saved bag once, after hydration. Loading earlier would make the
+	// browser's first render differ from the prerendered (empty-bag) HTML.
+	onMount(() => {
+		cart.onCouponDropped = ({ coupon, check }) => {
+			const why =
+				check.reason === 'MIN_ORDER'
+					? `your order is now below ${formatINR(coupon.minOrder)}`
+					: 'it has expired';
+			toast(`${coupon.code} was removed: ${why}.`);
+		};
+		cart.load();
+	});
+
+	// Save on every change. `ready` stops the empty starting bag from
+	// overwriting the saved one before it has been loaded.
+	$effect(() => {
+		if (cart.ready) cart.save();
+	});
 </script>
 
 <svelte:head>
@@ -37,13 +57,16 @@
 
 <a class="skip-link" href="#main">Skip to content</a>
 
-<Header {title} {bagCount} />
+<Header {title} bagCount={cart.count} />
 
 <main id="main" class="main">
 	{@render children()}
 </main>
 
 <Footer />
+
+<!-- Toasts sit above the fixed footer so they never cover it. -->
+<Toaster theme="dark" position="bottom-center" offset="56px" />
 
 <style>
 	.main {
