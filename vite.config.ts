@@ -10,19 +10,7 @@ export default defineConfig({
 				runes: ({ filename }) =>
 					filename.split(/[/\\]/).includes('node_modules') ? undefined : true
 			},
-			adapter: adapter(),
-			prerender: {
-				// Product photos may be missing while the catalogue is being shot;
-				// ProductImage then draws a fallback, so warn instead of failing the
-				// build. Any other broken link or asset still fails it.
-				handleHttpError: ({ path, message }) => {
-					if (path.startsWith('/images/products/')) {
-						console.warn(`Missing product photo: ${path}`);
-						return;
-					}
-					throw new Error(message);
-				}
-			}
+			adapter: adapter()
 		})
 	],
 	test: {

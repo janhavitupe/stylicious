@@ -12,17 +12,44 @@
 		],
 		"imageAlt": "Model wearing the Sage Linen Shirt",
 		"colours": [
-			{ "id": "sage", "name": "Sage", "hex": "#9CAF88" },
-			{ "id": "ecru", "name": "Ecru", "hex": "#E8DFCC" }
+			{
+				"id": "sage",
+				"name": "Sage",
+				"hex": "#9CAF88"
+			},
+			{
+				"id": "ecru",
+				"name": "Ecru",
+				"hex": "#E8DFCC"
+			}
 		],
 		"sizes": [
-			{ "size": "XS", "stock": 4 },
-			{ "size": "S", "stock": 12 },
-			{ "size": "M", "stock": 15 },
-			{ "size": "L", "stock": 9 },
-			{ "size": "XL", "stock": 0 },
-			{ "size": "XXL", "stock": 3 }
+			{
+				"size": "XS",
+				"stock": 4
+			},
+			{
+				"size": "S",
+				"stock": 12
+			},
+			{
+				"size": "M",
+				"stock": 15
+			},
+			{
+				"size": "L",
+				"stock": 9
+			},
+			{
+				"size": "XL",
+				"stock": 0
+			},
+			{
+				"size": "XXL",
+				"stock": 3
+			}
 		],
+		"bodyTypes": ["apple", "rectangle", "pear"],
 		"bestseller": true
 	},
 	{
@@ -38,17 +65,44 @@
 		],
 		"imageAlt": "Model wearing the Coral Wrap Dress",
 		"colours": [
-			{ "id": "coral", "name": "Coral", "hex": "#FF6F61" },
-			{ "id": "black", "name": "Black", "hex": "#1A1A1A" }
+			{
+				"id": "coral",
+				"name": "Coral",
+				"hex": "#FF6F61"
+			},
+			{
+				"id": "black",
+				"name": "Black",
+				"hex": "#1A1A1A"
+			}
 		],
 		"sizes": [
-			{ "size": "XS", "stock": 6 },
-			{ "size": "S", "stock": 10 },
-			{ "size": "M", "stock": 8 },
-			{ "size": "L", "stock": 0 },
-			{ "size": "XL", "stock": 5 },
-			{ "size": "XXL", "stock": 0 }
+			{
+				"size": "XS",
+				"stock": 6
+			},
+			{
+				"size": "S",
+				"stock": 10
+			},
+			{
+				"size": "M",
+				"stock": 8
+			},
+			{
+				"size": "L",
+				"stock": 0
+			},
+			{
+				"size": "XL",
+				"stock": 5
+			},
+			{
+				"size": "XXL",
+				"stock": 0
+			}
 		],
+		"bodyTypes": ["hourglass", "apple", "pear", "rectangle"],
 		"bestseller": true
 	},
 	{
@@ -63,15 +117,40 @@
 			"/images/products/midnight-slip-dress-2.jpg"
 		],
 		"imageAlt": "Model wearing the navy Midnight Satin Slip Dress",
-		"colours": [{ "id": "navy", "name": "Navy", "hex": "#1F2A44" }],
-		"sizes": [
-			{ "size": "XS", "stock": 2 },
-			{ "size": "S", "stock": 7 },
-			{ "size": "M", "stock": 7 },
-			{ "size": "L", "stock": 4 },
-			{ "size": "XL", "stock": 0 },
-			{ "size": "XXL", "stock": 0 }
+		"colours": [
+			{
+				"id": "navy",
+				"name": "Navy",
+				"hex": "#1F2A44"
+			}
 		],
+		"sizes": [
+			{
+				"size": "XS",
+				"stock": 2
+			},
+			{
+				"size": "S",
+				"stock": 7
+			},
+			{
+				"size": "M",
+				"stock": 7
+			},
+			{
+				"size": "L",
+				"stock": 4
+			},
+			{
+				"size": "XL",
+				"stock": 0
+			},
+			{
+				"size": "XXL",
+				"stock": 0
+			}
+		],
+		"bodyTypes": ["hourglass", "rectangle"],
 		"bestseller": false
 	},
 	{
@@ -87,17 +166,44 @@
 		],
 		"imageAlt": "Model wearing the Tiered Cotton Maxi Dress",
 		"colours": [
-			{ "id": "mustard", "name": "Mustard", "hex": "#D4A437" },
-			{ "id": "white", "name": "White", "hex": "#F5F3EE" }
+			{
+				"id": "mustard",
+				"name": "Mustard",
+				"hex": "#D4A437"
+			},
+			{
+				"id": "white",
+				"name": "White",
+				"hex": "#F5F3EE"
+			}
 		],
 		"sizes": [
-			{ "size": "XS", "stock": 5 },
-			{ "size": "S", "stock": 9 },
-			{ "size": "M", "stock": 11 },
-			{ "size": "L", "stock": 6 },
-			{ "size": "XL", "stock": 4 },
-			{ "size": "XXL", "stock": 2 }
+			{
+				"size": "XS",
+				"stock": 5
+			},
+			{
+				"size": "S",
+				"stock": 9
+			},
+			{
+				"size": "M",
+				"stock": 11
+			},
+			{
+				"size": "L",
+				"stock": 6
+			},
+			{
+				"size": "XL",
+				"stock": 4
+			},
+			{
+				"size": "XXL",
+				"stock": 2
+			}
 		],
+		"bodyTypes": ["pear", "apple", "inverted-triangle"],
 		"bestseller": false
 	},
 	{
@@ -110,43 +216,95 @@
 		"images": ["/images/products/ribbed-tank-1.jpg", "/images/products/ribbed-tank-2.jpg"],
 		"imageAlt": "Model wearing the Ribbed Cotton Tank",
 		"colours": [
-			{ "id": "white", "name": "White", "hex": "#F5F3EE" },
-			{ "id": "black", "name": "Black", "hex": "#1A1A1A" },
-			{ "id": "olive", "name": "Olive", "hex": "#6B6B3A" }
+			{
+				"id": "white",
+				"name": "White",
+				"hex": "#F5F3EE"
+			},
+			{
+				"id": "black",
+				"name": "Black",
+				"hex": "#1A1A1A"
+			},
+			{
+				"id": "olive",
+				"name": "Olive",
+				"hex": "#6B6B3A"
+			}
 		],
 		"sizes": [
-			{ "size": "XS", "stock": 20 },
-			{ "size": "S", "stock": 25 },
-			{ "size": "M", "stock": 25 },
-			{ "size": "L", "stock": 18 },
-			{ "size": "XL", "stock": 10 },
-			{ "size": "XXL", "stock": 6 }
+			{
+				"size": "XS",
+				"stock": 20
+			},
+			{
+				"size": "S",
+				"stock": 25
+			},
+			{
+				"size": "M",
+				"stock": 25
+			},
+			{
+				"size": "L",
+				"stock": 18
+			},
+			{
+				"size": "XL",
+				"stock": 10
+			},
+			{
+				"size": "XXL",
+				"stock": 6
+			}
 		],
+		"bodyTypes": ["hourglass", "rectangle", "pear"],
 		"bestseller": false
 	},
 	{
 		"id": "oversized-graphic-tee",
 		"brand": "Oddment",
-		"name": "Oversized Graphic Tee",
+		"name": "Oversized Boxy Tee",
 		"category": "tops",
 		"price": 699,
 		"mrp": 999,
-		"images": [
-			"/images/products/oversized-graphic-tee-1.jpg",
-			"/images/products/oversized-graphic-tee-2.jpg"
-		],
-		"imageAlt": "Model wearing the Oversized Graphic Tee",
+		"images": ["/images/products/oversized-graphic-tee-1.jpg"],
+		"imageAlt": "Model wearing the black Oversized Boxy Tee",
 		"colours": [
-			{ "id": "black", "name": "Black", "hex": "#1A1A1A" },
-			{ "id": "grey", "name": "Heather Grey", "hex": "#9A9A9A" }
+			{
+				"id": "black",
+				"name": "Black",
+				"hex": "#1A1A1A"
+			},
+			{
+				"id": "grey",
+				"name": "Heather Grey",
+				"hex": "#9A9A9A"
+			}
 		],
 		"sizes": [
-			{ "size": "S", "stock": 14 },
-			{ "size": "M", "stock": 20 },
-			{ "size": "L", "stock": 16 },
-			{ "size": "XL", "stock": 8 },
-			{ "size": "XXL", "stock": 0 }
+			{
+				"size": "S",
+				"stock": 14
+			},
+			{
+				"size": "M",
+				"stock": 20
+			},
+			{
+				"size": "L",
+				"stock": 16
+			},
+			{
+				"size": "XL",
+				"stock": 8
+			},
+			{
+				"size": "XXL",
+				"stock": 0
+			}
 		],
+		"bodyTypes": ["rectangle", "pear"],
 		"bestseller": true
 	},
 	{
@@ -160,38 +318,87 @@
 			"/images/products/wide-leg-trousers-1.jpg",
 			"/images/products/wide-leg-trousers-2.jpg"
 		],
-		"imageAlt": "Model wearing the Wide-Leg Pleated Trousers",
+		"imageAlt": "Model wearing the black Wide-Leg Pleated Trousers",
 		"colours": [
-			{ "id": "camel", "name": "Camel", "hex": "#C19A6B" },
-			{ "id": "charcoal", "name": "Charcoal", "hex": "#36454F" }
+			{
+				"id": "black",
+				"name": "Black",
+				"hex": "#1A1A1A"
+			},
+			{
+				"id": "ivory",
+				"name": "Ivory",
+				"hex": "#EEE8DC"
+			}
 		],
 		"sizes": [
-			{ "size": "XS", "stock": 3 },
-			{ "size": "S", "stock": 8 },
-			{ "size": "M", "stock": 10 },
-			{ "size": "L", "stock": 7 },
-			{ "size": "XL", "stock": 2 },
-			{ "size": "XXL", "stock": 0 }
+			{
+				"size": "XS",
+				"stock": 3
+			},
+			{
+				"size": "S",
+				"stock": 8
+			},
+			{
+				"size": "M",
+				"stock": 10
+			},
+			{
+				"size": "L",
+				"stock": 7
+			},
+			{
+				"size": "XL",
+				"stock": 2
+			},
+			{
+				"size": "XXL",
+				"stock": 0
+			}
 		],
+		"bodyTypes": ["inverted-triangle", "pear", "hourglass", "apple"],
 		"bestseller": true
 	},
 	{
 		"id": "denim-cargo",
 		"brand": "Oddment",
-		"name": "Relaxed Denim Cargos",
+		"name": "Relaxed Utility Cargos",
 		"category": "bottoms",
 		"price": 2299,
 		"mrp": 3299,
 		"images": ["/images/products/denim-cargo-1.jpg", "/images/products/denim-cargo-2.jpg"],
-		"imageAlt": "Model wearing the Relaxed Denim Cargos",
-		"colours": [{ "id": "indigo", "name": "Indigo", "hex": "#3F5277" }],
-		"sizes": [
-			{ "size": "S", "stock": 6 },
-			{ "size": "M", "stock": 9 },
-			{ "size": "L", "stock": 9 },
-			{ "size": "XL", "stock": 5 },
-			{ "size": "XXL", "stock": 3 }
+		"imageAlt": "Model wearing the black Relaxed Utility Cargos",
+		"colours": [
+			{
+				"id": "washed-black",
+				"name": "Washed Black",
+				"hex": "#262626"
+			}
 		],
+		"sizes": [
+			{
+				"size": "S",
+				"stock": 6
+			},
+			{
+				"size": "M",
+				"stock": 9
+			},
+			{
+				"size": "L",
+				"stock": 9
+			},
+			{
+				"size": "XL",
+				"stock": 5
+			},
+			{
+				"size": "XXL",
+				"stock": 3
+			}
+		],
+		"bodyTypes": ["rectangle", "inverted-triangle"],
 		"bestseller": false
 	},
 	{
@@ -205,18 +412,42 @@
 			"/images/products/pleated-midi-skirt-1.jpg",
 			"/images/products/pleated-midi-skirt-2.jpg"
 		],
-		"imageAlt": "Model wearing the Pleated Midi Skirt",
+		"imageAlt": "Model wearing the black Pleated Midi Skirt",
 		"colours": [
-			{ "id": "rust", "name": "Rust", "hex": "#B7472A" },
-			{ "id": "forest", "name": "Forest", "hex": "#2E5339" }
+			{
+				"id": "black",
+				"name": "Black",
+				"hex": "#1A1A1A"
+			},
+			{
+				"id": "slate",
+				"name": "Slate",
+				"hex": "#5B6470"
+			}
 		],
 		"sizes": [
-			{ "size": "XS", "stock": 5 },
-			{ "size": "S", "stock": 7 },
-			{ "size": "M", "stock": 0 },
-			{ "size": "L", "stock": 6 },
-			{ "size": "XL", "stock": 3 }
+			{
+				"size": "XS",
+				"stock": 5
+			},
+			{
+				"size": "S",
+				"stock": 7
+			},
+			{
+				"size": "M",
+				"stock": 0
+			},
+			{
+				"size": "L",
+				"stock": 6
+			},
+			{
+				"size": "XL",
+				"stock": 3
+			}
 		],
+		"bodyTypes": ["inverted-triangle", "rectangle", "apple"],
 		"bestseller": false
 	},
 	{
@@ -229,15 +460,36 @@
 		"images": ["/images/products/wool-overcoat-1.jpg", "/images/products/wool-overcoat-2.jpg"],
 		"imageAlt": "Model wearing the Longline Wool Overcoat",
 		"colours": [
-			{ "id": "camel", "name": "Camel", "hex": "#C19A6B" },
-			{ "id": "black", "name": "Black", "hex": "#1A1A1A" }
+			{
+				"id": "camel",
+				"name": "Camel",
+				"hex": "#C19A6B"
+			},
+			{
+				"id": "black",
+				"name": "Black",
+				"hex": "#1A1A1A"
+			}
 		],
 		"sizes": [
-			{ "size": "S", "stock": 3 },
-			{ "size": "M", "stock": 5 },
-			{ "size": "L", "stock": 4 },
-			{ "size": "XL", "stock": 1 }
+			{
+				"size": "S",
+				"stock": 3
+			},
+			{
+				"size": "M",
+				"stock": 5
+			},
+			{
+				"size": "L",
+				"stock": 4
+			},
+			{
+				"size": "XL",
+				"stock": 1
+			}
 		],
+		"bodyTypes": ["rectangle", "hourglass", "pear", "apple"],
 		"bestseller": true
 	},
 	{
@@ -252,14 +504,36 @@
 			"/images/products/cropped-denim-jacket-2.jpg"
 		],
 		"imageAlt": "Model wearing the Cropped Denim Jacket",
-		"colours": [{ "id": "light-wash", "name": "Light Wash", "hex": "#8FA9C8" }],
-		"sizes": [
-			{ "size": "XS", "stock": 4 },
-			{ "size": "S", "stock": 8 },
-			{ "size": "M", "stock": 8 },
-			{ "size": "L", "stock": 5 },
-			{ "size": "XL", "stock": 0 }
+		"colours": [
+			{
+				"id": "light-wash",
+				"name": "Light Wash",
+				"hex": "#8FA9C8"
+			}
 		],
+		"sizes": [
+			{
+				"size": "XS",
+				"stock": 4
+			},
+			{
+				"size": "S",
+				"stock": 8
+			},
+			{
+				"size": "M",
+				"stock": 8
+			},
+			{
+				"size": "L",
+				"stock": 5
+			},
+			{
+				"size": "XL",
+				"stock": 0
+			}
+		],
+		"bodyTypes": ["pear", "hourglass", "rectangle"],
 		"bestseller": false
 	},
 	{
@@ -269,19 +543,43 @@
 		"category": "outerwear",
 		"price": 3999,
 		"mrp": 6499,
-		"images": ["/images/products/quilted-puffer-1.jpg", "/images/products/quilted-puffer-2.jpg"],
-		"imageAlt": "Model wearing the Quilted Puffer Jacket",
+		"images": ["/images/products/quilted-puffer-1.jpg"],
+		"imageAlt": "Model wearing the black Quilted Puffer Jacket in a snowy forest",
 		"colours": [
-			{ "id": "black", "name": "Black", "hex": "#1A1A1A" },
-			{ "id": "cream", "name": "Cream", "hex": "#EFE6D2" }
+			{
+				"id": "black",
+				"name": "Black",
+				"hex": "#1A1A1A"
+			},
+			{
+				"id": "cream",
+				"name": "Cream",
+				"hex": "#EFE6D2"
+			}
 		],
 		"sizes": [
-			{ "size": "S", "stock": 4 },
-			{ "size": "M", "stock": 6 },
-			{ "size": "L", "stock": 6 },
-			{ "size": "XL", "stock": 3 },
-			{ "size": "XXL", "stock": 2 }
+			{
+				"size": "S",
+				"stock": 4
+			},
+			{
+				"size": "M",
+				"stock": 6
+			},
+			{
+				"size": "L",
+				"stock": 6
+			},
+			{
+				"size": "XL",
+				"stock": 3
+			},
+			{
+				"size": "XXL",
+				"stock": 2
+			}
 		],
+		"bodyTypes": ["rectangle", "pear"],
 		"bestseller": false
 	},
 	{
@@ -291,10 +589,22 @@
 		"category": "accessories",
 		"price": 599,
 		"mrp": 899,
-		"images": ["/images/products/canvas-tote-1.jpg", "/images/products/canvas-tote-2.jpg"],
-		"imageAlt": "Natural canvas tote bag carried on the shoulder",
-		"colours": [{ "id": "natural", "name": "Natural", "hex": "#E3D5B8" }],
-		"sizes": [{ "size": "ONE", "stock": 30 }],
+		"images": ["/images/products/canvas-tote-1.jpg"],
+		"imageAlt": "Tan Heavy Canvas Tote on a white table",
+		"colours": [
+			{
+				"id": "tan",
+				"name": "Tan",
+				"hex": "#7A5A3A"
+			}
+		],
+		"sizes": [
+			{
+				"size": "ONE",
+				"stock": 30
+			}
+		],
+		"bodyTypes": ["hourglass", "pear", "apple", "rectangle", "inverted-triangle"],
 		"bestseller": true
 	},
 	{
@@ -305,12 +615,26 @@
 		"price": 899,
 		"mrp": 1499,
 		"images": ["/images/products/silk-scarf-1.jpg", "/images/products/silk-scarf-2.jpg"],
-		"imageAlt": "Printed silk scarf tied at the neck",
+		"imageAlt": "Model wearing the Printed Silk Scarf over her hair",
 		"colours": [
-			{ "id": "coral", "name": "Coral Print", "hex": "#FF6F61" },
-			{ "id": "teal", "name": "Teal Print", "hex": "#2A7F7F" }
+			{
+				"id": "ivory-print",
+				"name": "Ivory Print",
+				"hex": "#E8E0D0"
+			},
+			{
+				"id": "plaid",
+				"name": "Plaid",
+				"hex": "#4A5A6A"
+			}
 		],
-		"sizes": [{ "size": "ONE", "stock": 12 }],
+		"sizes": [
+			{
+				"size": "ONE",
+				"stock": 12
+			}
+		],
+		"bodyTypes": ["hourglass", "pear", "apple", "rectangle", "inverted-triangle"],
 		"bestseller": false
 	},
 	{
@@ -321,12 +645,26 @@
 		"price": 399,
 		"mrp": 699,
 		"images": ["/images/products/knit-beanie-1.jpg", "/images/products/knit-beanie-2.jpg"],
-		"imageAlt": "Model wearing the Chunky Knit Beanie",
+		"imageAlt": "Model wearing the plum Chunky Knit Beanie",
 		"colours": [
-			{ "id": "oat", "name": "Oat", "hex": "#D8CBB0" },
-			{ "id": "rust", "name": "Rust", "hex": "#B7472A" }
+			{
+				"id": "plum",
+				"name": "Plum",
+				"hex": "#6B4A6B"
+			},
+			{
+				"id": "oat",
+				"name": "Oat",
+				"hex": "#D8CBB0"
+			}
 		],
-		"sizes": [{ "size": "ONE", "stock": 7 }],
+		"sizes": [
+			{
+				"size": "ONE",
+				"stock": 7
+			}
+		],
+		"bodyTypes": ["hourglass", "pear", "apple", "rectangle", "inverted-triangle"],
 		"bestseller": false
 	}
 ]
