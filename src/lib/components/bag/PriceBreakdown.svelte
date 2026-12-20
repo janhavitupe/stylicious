@@ -47,7 +47,7 @@
 
 	<div class="row total">
 		<dt>Amount payable</dt>
-		<dd><AnimatedPrice value={breakdown.amountPayable} /></dd>
+		<dd data-testid="amount-payable"><AnimatedPrice value={breakdown.amountPayable} /></dd>
 	</div>
 </dl>
 
