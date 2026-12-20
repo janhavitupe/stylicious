@@ -4,7 +4,7 @@
 
 	interface Props {
 		products: Product[];
-		onselect: (product: Product) => void;
+		onselect: (product: Product, from?: HTMLElement) => void;
 	}
 
 	let { products, onselect }: Props = $props();

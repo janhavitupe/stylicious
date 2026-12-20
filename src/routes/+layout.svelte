@@ -30,6 +30,17 @@
 		return TITLES[path] ?? null;
 	});
 
+	// Toasts sit above the fixed footer, and also above the pay bar that the
+	// bag and checkout pin to the bottom on phones and tablets.
+	let innerWidth = $state(1440);
+	let toastBottom = $derived.by(() => {
+		const hasBar =
+			['/bag', '/checkout'].includes(page.url.pathname) &&
+			innerWidth < 1024 &&
+			cart.lines.length > 0;
+		return hasBar ? '150px' : '56px';
+	});
+
 	// Load the saved bag once, after hydration. Loading earlier would make the
 	// browser's first render differ from the prerendered (empty-bag) HTML.
 	onMount(() => {
@@ -57,7 +68,7 @@
 
 <a class="skip-link" href="#main">Skip to content</a>
 
-<Header {title} bagCount={cart.count} />
+<Header {title} bagCount={cart.count} wishlistCount={cart.wishlist.length} />
 
 <main id="main" class="main">
 	{@render children()}
@@ -65,8 +76,14 @@
 
 <Footer />
 
-<!-- Toasts sit above the fixed footer so they never cover it. -->
-<Toaster theme="dark" position="bottom-center" offset="56px" />
+<svelte:window bind:innerWidth />
+
+<Toaster
+	theme="dark"
+	position="bottom-center"
+	offset={{ bottom: toastBottom }}
+	mobileOffset={{ bottom: toastBottom }}
+/>
 
 <style>
 	.main {

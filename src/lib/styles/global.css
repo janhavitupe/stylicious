@@ -273,3 +273,85 @@ p {
 		padding: 0 !important;
 	}
 }
+
+/* ---------- Toasts (svelte-sonner), in the house colours ---------- */
+html [data-sonner-toaster][data-sonner-theme='dark'] {
+	--normal-bg: var(--surface-raised);
+	--normal-border: var(--cream-muted);
+	--normal-text: var(--cream);
+	--border-radius: var(--radius-card);
+	font-family: var(--font-body);
+}
+
+html [data-sonner-toast][data-styled='true'] {
+	padding: var(--space-3) var(--space-4);
+	box-shadow: var(--shadow-lifted);
+	font-size: var(--text-sm);
+}
+
+html [data-sonner-toast] [data-title] {
+	font-weight: 600;
+}
+
+/* The action ("Undo", "View bag") is a real 44px tap target in coral. */
+html [data-sonner-toast][data-styled='true'] [data-button] {
+	height: var(--tap-target);
+	padding: 0 var(--space-4);
+	border-radius: var(--radius-pill);
+	background: var(--coral);
+	color: var(--on-coral);
+	font-size: var(--text-sm);
+	font-weight: 700;
+}
+
+html [data-sonner-toast][data-styled='true'] [data-button]:hover {
+	background: var(--coral-ink);
+}
+
+/* ---------- Fly to bag (src/lib/utils/fly-to-bag.ts) ---------- */
+.flyer {
+	position: fixed;
+	z-index: 200;
+	pointer-events: none;
+	will-change: transform, opacity;
+}
+
+.flyer-image {
+	width: 64px;
+	height: 80px;
+	border: 2px solid var(--cream);
+	border-radius: var(--radius-input);
+	object-fit: cover;
+	box-shadow: var(--shadow-lifted);
+}
+
+.flyer-chip {
+	padding: var(--space-1) var(--space-3);
+	border: 2px dashed var(--night);
+	border-radius: var(--radius-input);
+	background: var(--cream);
+	color: var(--night);
+	font-size: var(--text-sm);
+	font-weight: 800;
+	letter-spacing: 0.06em;
+	white-space: nowrap;
+}
+
+/* ---------- Card → variant panel (src/lib/utils/view-transition.ts) ---------- */
+::view-transition-group(product-photo) {
+	animation-duration: 350ms;
+	animation-timing-function: var(--ease-out);
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+	animation-duration: var(--dur-base);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	::view-transition-group(*),
+	::view-transition-old(*),
+	::view-transition-new(*) {
+		animation: none !important;
+	}
+}

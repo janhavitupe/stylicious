@@ -9,8 +9,9 @@
 
 	interface Props {
 		product: Product;
-		/** Opens the variant panel; the card itself never adds to the bag. */
-		onselect: (product: Product) => void;
+		/** Opens the variant panel; the card itself never adds to the bag.
+		 *  `from` is the photo, for the photo-grows-into-the-panel transition. */
+		onselect: (product: Product, from?: HTMLElement) => void;
 		/** "tall" is the bigger card used on the Bestsellers shelf. */
 		variant?: 'grid' | 'tall';
 		loading?: 'lazy' | 'eager';
@@ -20,6 +21,7 @@
 
 	let wishlisted = $derived(cart.isWishlisted(product.id));
 	let hoverImage = $derived(product.images[1]);
+	let media = $state<HTMLElement>();
 
 	// One short label for the whole card ("Loom & Lark Sage Linen Shirt, ₹1,299,
 	// 48% off"), instead of screen readers reading the photo's alt text first.
@@ -33,8 +35,8 @@
 <article class={['card', variant]}>
 	<!-- The whole card is one button, so it is one tab stop and one click target.
 	     The heart sits beside it (not inside: buttons cannot be nested). -->
-	<button type="button" class="hit" aria-label={label} onclick={() => onselect(product)}>
-		<div class="media">
+	<button type="button" class="hit" aria-label={label} onclick={() => onselect(product, media)}>
+		<div class="media" bind:this={media}>
 			<ProductImage {product} {loading} />
 			{#if hoverImage}
 				<!-- Decorative second photo for the hover swap; the main photo carries the alt text. -->

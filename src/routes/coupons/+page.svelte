@@ -12,6 +12,7 @@
 	import { bestOffer, findCoupon, normaliseCode, splitCoupons } from '#lib/domain/coupons.ts';
 	import { cart } from '#lib/state/cart.svelte.ts';
 	import { appliedMessage, codeError } from '#lib/utils/coupon-copy.ts';
+	import { flyToBag } from '#lib/utils/fly-to-bag.ts';
 	import { formatINR } from '#lib/utils/format.ts';
 
 	// Screen 03: Coupons, as a hand of playing cards.
@@ -67,9 +68,12 @@
 		const error = codeError(typed, findCoupon(COUPONS, typed), check);
 		if (error) return error;
 
+		// The card flies from the Apply button to the bag, then we follow it there.
+		const from = document.activeElement;
+		const code = cart.appliedCode ?? typed;
 		detailOpen = false;
 		toast(appliedMessage(typed, cart.couponDiscount, previous));
-		void goto(resolve('/bag'));
+		void flyToBag(from, { label: code }).then(() => goto(resolve('/bag')));
 		return null;
 	}
 </script>

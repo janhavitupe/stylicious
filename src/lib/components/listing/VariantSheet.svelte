@@ -11,7 +11,9 @@
 	import { maxQtyFor } from '#lib/domain/bag.ts';
 	import type { Product, Size } from '#lib/domain/types.ts';
 	import { cart } from '#lib/state/cart.svelte.ts';
+	import { flyToBag } from '#lib/utils/fly-to-bag.ts';
 	import { formatINR } from '#lib/utils/format.ts';
+	import { PHOTO_TRANSITION } from '#lib/utils/view-transition.ts';
 
 	/*
 	 * The variant panel (there is no separate product page). Bits UI's Dialog
@@ -37,6 +39,7 @@
 	// svelte-ignore state_referenced_locally
 	let size = $state<Size | ''>(product.sizes.length === 1 ? product.sizes[0].size : '');
 	let qty = $state(1);
+	let media = $state<HTMLElement>();
 
 	let colour = $derived(product.colours.find((c) => c.id === colourId) ?? product.colours[0]);
 	let maxQty = $derived(size ? maxQtyFor(product, size) : 1);
@@ -52,6 +55,8 @@
 
 	function add() {
 		if (!size) return;
+		// The thumbnail flies to the bag icon; the badge pops when it lands.
+		void flyToBag(media, { image: product.images[0] });
 		const capped = cart.add(product, colourId, size, qty);
 		open = false;
 		toast(capped ? `Added the last ones in ${size} to your bag` : 'Added to bag', {
@@ -64,7 +69,7 @@
 	<Dialog.Portal>
 		<Dialog.Overlay class="variant-overlay" />
 		<Dialog.Content class="variant-sheet">
-			<div class="media">
+			<div class="media" bind:this={media} style:view-transition-name={PHOTO_TRANSITION}>
 				<ProductImage {product} colourHex={colour.hex} loading="eager" />
 			</div>
 
