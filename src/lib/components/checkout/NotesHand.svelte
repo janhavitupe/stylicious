@@ -1,70 +1,175 @@
 <script lang="ts">
+	import Hand from '#lib/components/ui/Hand.svelte';
+
 	/*
-	 * The rupee-notes moment: the house hand holds a fan of invented
-	 * "Stylicious" notes and counts them, each popping up in turn.
-	 * When `dropped` is set (a failed payment), the front note falls away.
-	 * Decorative only; the overlay's text says what is happening.
+	 * The rupee-notes picture from the payment sketch: the master hand holds a
+	 * fan of invented "Stylicious" ₹500 notes and keeps counting them: each
+	 * note in turn flicks up out of the fan and comes back in at the back, on
+	 * a loop ("scroll, repeat note").
+	 *
+	 * mode "idle": slow counting, the resting picture on the payment panel.
+	 * mode "counting": fast, while a payment is processing.
+	 * mode "dropped": a failed payment; counting stops and the front note falls.
+	 *
+	 * Decorative only: the text around it says what is happening.
 	 */
-	let { dropped = false }: { dropped?: boolean } = $props();
-
-	const ANGLES = [-24, -12, 0, 12, 24];
-</script>
-
-<svg class={['notes', { dropped }]} viewBox="0 0 220 210" aria-hidden="true">
-	{#each ANGLES as angle, i (angle)}
-		<g class="fan" style:--angle={`${angle}deg`}>
-			<g class={['note', { front: i === ANGLES.length - 1 }]} style:--i={i}>
-				<rect class="paper" x="72" y="16" width="76" height="124" rx="6" />
-				<rect class="inner" x="78" y="22" width="64" height="112" rx="3" />
-				<text class="brand" x="110" y="40">Stylicious</text>
-				<circle class="seal" cx="110" cy="78" r="20" />
-				<text class="rupee" x="110" y="87">₹</text>
-				<text class="value" x="110" y="124">500</text>
-			</g>
-		</g>
-	{/each}
-
-	<!-- The same master hand as the coupon fan. -->
-	<g transform="translate(0 58)">
-		<path
-			class="skin"
-			d="M40 150 V92 Q40 64 66 58 L150 44 Q176 40 180 62 Q182 76 168 82 L120 92 Q178 88 190 104 Q198 120 176 126 L120 132 L110 150 Z"
-		/>
-		<path class="line" d="M120 92 Q100 96 96 110 M120 132 Q104 128 100 116" />
-		<path class="cuff" d="M28 150 V112 Q28 100 40 98 H62 V150 Z" />
-	</g>
-</svg>
-
-<style>
-	.notes {
-		display: block;
-		width: 200px;
-		height: auto;
-		margin: 0 auto;
-		overflow: visible;
+	interface Props {
+		mode?: 'idle' | 'counting' | 'dropped';
+		/** Height of the picture; the hand and notes scale with it. */
+		height?: string;
 	}
 
-	/* Each note pivots about a point below the hand, so the fan opens in an arc. */
-	.fan {
-		transform-box: view-box;
-		transform-origin: 110px 190px;
+	let { mode = 'idle', height = '300px' }: Props = $props();
+
+	const ANGLES = [-22, -11, 0, 11, 22];
+</script>
+
+<div class={['stage', mode]} style:--h={height} aria-hidden="true">
+	<div class="grip">
+		{#each ANGLES as angle, i (angle)}
+			<div class="slot" style:--angle={`${angle}deg`} style:--i={i} style:z-index={i}>
+				<div class={['note', { front: i === ANGLES.length - 1 }]}>
+					<span class="value top">₹500</span>
+					<span class="brand">Stylicious</span>
+					<span class="seal">₹</span>
+					<span class="thread"></span>
+					<span class="value bottom">500</span>
+				</div>
+			</div>
+		{/each}
+
+		<div class="hand">
+			<Hand width="calc(var(--h) * 0.78)" turn={-16} />
+		</div>
+	</div>
+</div>
+
+<style>
+	.stage {
+		--note-w: calc(var(--h) * 0.3);
+		--note-h: calc(var(--h) * 0.56);
+		--loop: 6s;
+		position: relative;
+		height: var(--h);
+		overflow: hidden;
+	}
+
+	.counting {
+		--loop: 1.4s;
+	}
+
+	/* The pinch point: everything hangs off it. */
+	.grip {
+		position: absolute;
+		left: 50%;
+		top: 74%;
+		width: 0;
+		height: 0;
+	}
+
+	.slot {
+		position: absolute;
+		left: calc(var(--note-w) / -2);
+		top: calc(var(--h) * 0.08 - var(--note-h));
+		width: var(--note-w);
+		height: var(--note-h);
+		transform-origin: 50% 150%;
 		transform: rotate(var(--angle));
 	}
 
-	/* Counting: one note at a time pops up, left to right, on a loop. */
+	/* An invented note, in the stone grey-green of a ₹500. */
 	.note {
-		animation: count 1.6s var(--ease-out) infinite;
-		animation-delay: calc(var(--i) * 0.32s);
+		position: relative;
+		width: 100%;
+		height: 100%;
+		border: 1px solid #8d9a7f;
+		border-radius: 6px;
+		background:
+			repeating-linear-gradient(90deg, rgb(255 255 255 / 0.05) 0 2px, transparent 2px 6px),
+			linear-gradient(160deg, #d6dccb, #b9c3a8 60%, #a9b597);
+		box-shadow: 0 4px 10px rgb(0 0 0 / 0.35);
+		color: #33402b;
+		font-weight: 800;
+		animation: count var(--loop) var(--ease-out) infinite;
+		animation-delay: calc(var(--i) * var(--loop) / -5);
 	}
 
+	.value {
+		position: absolute;
+		font-size: calc(var(--h) * 0.045);
+		font-variant-numeric: tabular-nums;
+	}
+
+	.value.top {
+		top: 6%;
+		left: 10%;
+	}
+
+	.value.bottom {
+		right: 10%;
+		bottom: 5%;
+		transform: rotate(180deg);
+	}
+
+	.brand {
+		position: absolute;
+		top: 22%;
+		left: 0;
+		right: 0;
+		font-family: var(--font-display);
+		font-style: italic;
+		font-size: calc(var(--h) * 0.04);
+		text-align: center;
+	}
+
+	.seal {
+		position: absolute;
+		top: 38%;
+		left: 50%;
+		display: grid;
+		place-items: center;
+		width: 56%;
+		aspect-ratio: 1;
+		border: 2px solid #6f7d62;
+		border-radius: 50%;
+		background: #eef1e6;
+		font-size: calc(var(--h) * 0.09);
+		transform: translateX(-50%);
+	}
+
+	/* The security thread down one side. */
+	.thread {
+		position: absolute;
+		top: 0;
+		bottom: 0;
+		left: 22%;
+		width: 3px;
+		background: repeating-linear-gradient(#4e7d5f 0 6px, transparent 6px 10px);
+		opacity: 0.7;
+	}
+
+	/* Counting: rest in the fan, flick up and away, slip back in. */
 	@keyframes count {
 		0%,
-		30%,
+		62% {
+			transform: translateY(0);
+			opacity: 1;
+		}
+		76% {
+			transform: translateY(-22%) rotate(6deg);
+			opacity: 1;
+		}
+		88% {
+			transform: translateY(-70%) rotate(14deg);
+			opacity: 0;
+		}
+		89% {
+			transform: translateY(0);
+			opacity: 0;
+		}
 		100% {
 			transform: translateY(0);
-		}
-		12% {
-			transform: translateY(-14px);
+			opacity: 1;
 		}
 	}
 
@@ -79,71 +184,22 @@
 
 	@keyframes drop {
 		to {
-			transform: translate(40px, 150px) rotate(70deg);
+			transform: translate(40%, 120%) rotate(70deg);
 			opacity: 0;
 		}
 	}
 
-	.paper {
-		fill: var(--note-green);
-		stroke: var(--cream);
-		stroke-width: 2px;
+	.hand {
+		position: absolute;
+		left: 0;
+		top: 0;
+		z-index: 10;
 	}
 
-	.inner {
-		fill: none;
-		stroke: #2c5e43;
-		stroke-width: 1px;
-		stroke-dasharray: 3 3;
-	}
-
-	.brand {
-		fill: #1f4532;
-		font-family: var(--font-display);
-		font-style: italic;
-		font-size: 11px;
-		font-weight: 700;
-		text-anchor: middle;
-	}
-
-	.seal {
-		fill: #a8dcbd;
-		stroke: #2c5e43;
-		stroke-width: 1.5px;
-	}
-
-	.rupee {
-		fill: #1f4532;
-		font-size: 26px;
-		font-weight: 800;
-		text-anchor: middle;
-	}
-
-	.value {
-		fill: #1f4532;
-		font-size: 13px;
-		font-weight: 800;
-		text-anchor: middle;
-	}
-
-	.skin {
-		fill: #e8c4a0;
-		stroke: var(--cream);
-		stroke-width: 2px;
-		stroke-linejoin: round;
-	}
-
-	.line {
-		fill: none;
-		stroke: #9a6e4a;
-		stroke-width: 2px;
-		stroke-linecap: round;
-	}
-
-	.cuff {
-		fill: var(--bank-blue);
-		stroke: var(--cream);
-		stroke-width: 2px;
-		stroke-linejoin: round;
+	@media (prefers-reduced-motion: reduce) {
+		.note,
+		.dropped .front {
+			animation: none;
+		}
 	}
 </style>

@@ -1,19 +1,26 @@
 <script lang="ts">
+	import Hand from '#lib/components/ui/Hand.svelte';
 	import CouponCard from './CouponCard.svelte';
 	import type { CouponEntry } from './types';
 
 	/*
-	 * A hand holding coupons fanned out like playing cards. Each card turns
-	 * 12° from its neighbour about a point well below the hand, so the cards
-	 * spread into an arc. Hover or keyboard focus slides a card up out of the
-	 * fan along its own tilt (straightening it would move it out from under the
-	 * pointer and make it flicker). The first card, the best offer, sits in
-	 * front and slightly raised.
-	 * Arrow keys move along the fan; Tab still works too.
+	 * A hand reaching into the table from a corner, holding coupons fanned
+	 * like playing cards (after the sketch: one hand from the top-left, one
+	 * from the bottom-right).
+	 *
+	 * - side "left": the arm comes down from the top-left and the cards hang
+	 *   from the grip, spreading downwards.
+	 * - side "right": the arm comes up from the bottom-right and the cards
+	 *   stand up out of the grip.
+	 * Card faces stay upright either way, so every deal is readable.
+	 *
+	 * The component is a single point (the grip) placed inside the parent's
+	 * stage, which must be position: relative and clip the long sleeve.
+	 * Hover or keyboard focus slides a card out of the fan along its own tilt;
+	 * arrow keys move along the fan.
 	 */
 	interface Props {
 		entries: CouponEntry[];
-		/** Mirrors the hand for the right side ("Locked"). */
 		side: 'left' | 'right';
 		/** Names the fan for screen readers, e.g. "Coupons you can use". */
 		label: string;
@@ -22,11 +29,12 @@
 
 	let { entries, side, label, onopen }: Props = $props();
 
-	const STEP_DEG = 12;
+	const STEP_DEG = 15;
 
 	function angleFor(index: number): number {
 		const middle = (entries.length - 1) / 2;
-		return (index - middle) * STEP_DEG;
+		// Hanging cards fan the other way, so the best card still leads on the left.
+		return (index - middle) * STEP_DEG * (side === 'left' ? -1 : 1);
 	}
 
 	function onkeydown(event: KeyboardEvent) {
@@ -55,104 +63,111 @@
 		</div>
 	{/each}
 
-	<!-- The hand, drawn in the house style. It sits over the bottom of the
-	     cards like a grip and ignores the pointer, so cards stay clickable. -->
-	<svg class="hand" viewBox="0 0 220 150" aria-hidden="true">
-		<path
-			class="skin"
-			d="M40 150 V92 Q40 64 66 58 L150 44 Q176 40 180 62 Q182 76 168 82 L120 92 Q178 88 190 104 Q198 120 176 126 L120 132 L110 150 Z"
+	<!-- The hand grips the bases of the cards; it ignores the pointer so cards stay clickable. -->
+	<div class="hand">
+		<Hand
+			flip={side === 'left' ? 'y' : 'x'}
+			width="var(--hand)"
+			turn={side === 'left' ? -10 : 10}
 		/>
-		<path class="line" d="M120 92 Q100 96 96 110 M120 132 Q104 128 100 116" />
-		<!-- shirt cuff -->
-		<path class="cuff" d="M28 150 V112 Q28 100 40 98 H62 V150 Z" />
-	</svg>
+	</div>
 </div>
 
 <style>
+	/* The fan is a point: the grip. Everything is placed around it. */
 	.fan {
-		position: relative;
-		height: calc(var(--card-h) + 110px);
 		--card-w: 118px;
 		--card-h: 168px;
+		--hand: 230px;
+		position: absolute;
+		width: 0;
+		height: 0;
+	}
+
+	.fan.left {
+		left: 47%;
+		top: 70px;
+	}
+
+	.fan.right {
+		left: 53%;
+		top: 232px;
 	}
 
 	.slot {
 		--lift: 0px;
 		position: absolute;
-		left: 50%;
-		bottom: 64px;
-		margin-left: calc(var(--card-w) / -2);
-		/* Pivot 1.2 card-heights below the card: a wide, natural arc. */
-		transform-origin: 50% 220%;
+		left: calc(var(--card-w) / -2);
 		transform: rotate(var(--angle)) translateY(var(--lift));
 		transition: transform var(--dur-base) var(--ease-out);
 	}
 
-	.raised {
-		--lift: -14px;
+	/* Standing cards: bases tucked into the palm, pivot well below. */
+	.right .slot {
+		top: calc(14px - var(--card-h));
+		transform-origin: 50% 220%;
 	}
 
-	/* Hover (pointer devices) or keyboard focus: slide up out of the fan. */
+	/* Hanging cards: tops tucked into the palm, pivot well above. */
+	.left .slot {
+		top: -14px;
+		transform-origin: 50% -120%;
+	}
+
+	/* "Out of the fan" is up for standing cards and down for hanging ones. */
+	.right .raised {
+		--lift: -14px;
+	}
+	.left .raised {
+		--lift: 14px;
+	}
+
 	@media (hover: hover) {
 		/* Above a keyboard-focused card (20), so the card under the pointer always wins. */
 		.slot:hover {
-			--lift: -32px;
 			z-index: 30 !important;
+		}
+		.right .slot:hover {
+			--lift: -36px;
+		}
+		.left .slot:hover {
+			--lift: 36px;
 		}
 	}
 
 	.slot:focus-within {
-		--lift: -32px;
 		z-index: 20 !important;
 	}
+	.right .slot:focus-within {
+		--lift: -36px;
+	}
+	.left .slot:focus-within {
+		--lift: 36px;
+	}
 
+	/* A zero-size anchor at the grip, above the cards. */
 	.hand {
 		position: absolute;
-		left: 50%;
-		bottom: 0;
-		width: 190px;
-		margin-left: -70px;
+		left: 0;
+		top: 0;
 		z-index: 15;
-		pointer-events: none;
 	}
 
-	.right .hand {
-		margin-left: -120px;
-		transform: scaleX(-1);
-	}
-
-	.skin {
-		fill: #e8c4a0;
-		stroke: var(--cream);
-		stroke-width: 2px;
-		stroke-linejoin: round;
-	}
-
-	.line {
-		fill: none;
-		stroke: #9a6e4a;
-		stroke-width: 2px;
-		stroke-linecap: round;
-	}
-
-	.cuff {
-		fill: var(--bank-blue);
-		stroke: var(--cream);
-		stroke-width: 2px;
-		stroke-linejoin: round;
-	}
-
-	@media (min-width: 768px) {
+	@media (min-width: 900px) {
 		.fan {
 			--card-w: 150px;
 			--card-h: 212px;
+			--hand: 290px;
 		}
-		.hand {
-			width: 230px;
-			margin-left: -84px;
+
+		.fan.left {
+			left: 27%;
+			top: 120px;
 		}
-		.right .hand {
-			margin-left: -146px;
+
+		.fan.right {
+			left: 73%;
+			top: 450px;
 		}
 	}
 </style>

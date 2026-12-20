@@ -107,12 +107,13 @@
 			</button>
 		</div>
 
-		<div class="hands">
+		<!-- The card table: two hands reach in from opposite corners (see the sketch). -->
+		<div class="table">
 			<section
-				class={['hand-section', { active: tab === 'available' }]}
+				class={['hand-section', 'play', { active: tab === 'available' }]}
 				aria-labelledby="play-title"
 			>
-				<h2 id="play-title">Play now</h2>
+				<h2 id="play-title" class="hand-label">Play now</h2>
 				{#if available.length > 0}
 					<CouponFan entries={available} side="left" label="Coupons you can use" onopen={open} />
 				{:else}
@@ -121,10 +122,10 @@
 			</section>
 
 			<section
-				class={['hand-section', { active: tab === 'locked' }]}
+				class={['hand-section', 'locked', { active: tab === 'locked' }]}
 				aria-labelledby="locked-title"
 			>
-				<h2 id="locked-title">Locked</h2>
+				<h2 id="locked-title" class="hand-label">Locked</h2>
 				{#if locked.length > 0}
 					<CouponFan entries={locked} side="right" label="Locked coupons" onopen={open} />
 				{:else}
@@ -230,6 +231,17 @@
 		margin-bottom: var(--space-4);
 	}
 
+	/* The card table. It clips the sleeves, so the arms seem to reach in from outside. */
+	.table {
+		position: relative;
+		height: 300px;
+		overflow: hidden;
+		border: 1px solid var(--line);
+		border-radius: var(--radius-card);
+		background:
+			radial-gradient(ellipse at 50% 45%, rgb(255 90 78 / 0.07), transparent 65%), var(--surface);
+	}
+
 	.hand-section {
 		display: none;
 	}
@@ -238,8 +250,8 @@
 		display: block;
 	}
 
-	/* On phones the tab already names the hand, so its heading is for screen readers only. */
-	.hand-section h2 {
+	/* On phones the tab already names the hand, so its label is for screen readers only. */
+	.hand-label {
 		position: absolute;
 		width: 1px;
 		height: 1px;
@@ -248,7 +260,11 @@
 	}
 
 	.none {
-		padding: var(--space-6) 0;
+		position: absolute;
+		inset: 0;
+		display: grid;
+		place-items: center;
+		padding: var(--space-6);
 		color: var(--cream-muted);
 		text-align: center;
 	}
@@ -272,10 +288,8 @@
 			display: none;
 		}
 
-		.hands {
-			display: grid;
-			grid-template-columns: 1fr 1fr;
-			gap: var(--space-6);
+		.table {
+			height: 620px;
 		}
 
 		.hand-section,
@@ -283,13 +297,30 @@
 			display: block;
 		}
 
-		.hand-section h2 {
-			position: static;
+		/* Each half of the table owns its empty message. */
+		.play .none {
+			inset: 0 50% 50% 0;
+		}
+		.locked .none {
+			inset: 50% 0 0 50%;
+		}
+
+		.hand-label {
 			width: auto;
 			height: auto;
 			overflow: visible;
 			clip: auto;
-			text-align: center;
+			font-size: var(--text-2xl);
+		}
+
+		.play .hand-label {
+			top: var(--space-6);
+			left: 56%;
+		}
+
+		.locked .hand-label {
+			bottom: var(--space-6);
+			right: 56%;
 		}
 	}
 </style>

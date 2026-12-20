@@ -44,7 +44,7 @@
 				onclosed();
 			}}
 		>
-			<NotesHand dropped={status === 'failed'} />
+			<NotesHand mode={status === 'failed' ? 'dropped' : 'counting'} height="230px" />
 
 			{#if status === 'failed'}
 				<Dialog.Title class="processing-title">Payment didn’t go through.</Dialog.Title>
