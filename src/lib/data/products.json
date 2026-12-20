@@ -1,0 +1,332 @@
+[
+	{
+		"id": "sage-linen-shirt",
+		"brand": "Loom & Lark",
+		"name": "Sage Linen Shirt",
+		"category": "tops",
+		"price": 1299,
+		"mrp": 2499,
+		"images": [
+			"/images/products/sage-linen-shirt-1.jpg",
+			"/images/products/sage-linen-shirt-2.jpg"
+		],
+		"imageAlt": "Model wearing the Sage Linen Shirt",
+		"colours": [
+			{ "id": "sage", "name": "Sage", "hex": "#9CAF88" },
+			{ "id": "ecru", "name": "Ecru", "hex": "#E8DFCC" }
+		],
+		"sizes": [
+			{ "size": "XS", "stock": 4 },
+			{ "size": "S", "stock": 12 },
+			{ "size": "M", "stock": 15 },
+			{ "size": "L", "stock": 9 },
+			{ "size": "XL", "stock": 0 },
+			{ "size": "XXL", "stock": 3 }
+		],
+		"bestseller": true
+	},
+	{
+		"id": "coral-wrap-dress",
+		"brand": "Saffron Street",
+		"name": "Coral Wrap Dress",
+		"category": "dresses",
+		"price": 2199,
+		"mrp": 3999,
+		"images": [
+			"/images/products/coral-wrap-dress-1.jpg",
+			"/images/products/coral-wrap-dress-2.jpg"
+		],
+		"imageAlt": "Model wearing the Coral Wrap Dress",
+		"colours": [
+			{ "id": "coral", "name": "Coral", "hex": "#FF6F61" },
+			{ "id": "black", "name": "Black", "hex": "#1A1A1A" }
+		],
+		"sizes": [
+			{ "size": "XS", "stock": 6 },
+			{ "size": "S", "stock": 10 },
+			{ "size": "M", "stock": 8 },
+			{ "size": "L", "stock": 0 },
+			{ "size": "XL", "stock": 5 },
+			{ "size": "XXL", "stock": 0 }
+		],
+		"bestseller": true
+	},
+	{
+		"id": "midnight-slip-dress",
+		"brand": "Mehr",
+		"name": "Midnight Satin Slip Dress",
+		"category": "dresses",
+		"price": 2899,
+		"mrp": 4499,
+		"images": [
+			"/images/products/midnight-slip-dress-1.jpg",
+			"/images/products/midnight-slip-dress-2.jpg"
+		],
+		"imageAlt": "Model wearing the navy Midnight Satin Slip Dress",
+		"colours": [{ "id": "navy", "name": "Navy", "hex": "#1F2A44" }],
+		"sizes": [
+			{ "size": "XS", "stock": 2 },
+			{ "size": "S", "stock": 7 },
+			{ "size": "M", "stock": 7 },
+			{ "size": "L", "stock": 4 },
+			{ "size": "XL", "stock": 0 },
+			{ "size": "XXL", "stock": 0 }
+		],
+		"bestseller": false
+	},
+	{
+		"id": "tiered-maxi-dress",
+		"brand": "Loom & Lark",
+		"name": "Tiered Cotton Maxi Dress",
+		"category": "dresses",
+		"price": 1999,
+		"mrp": 1999,
+		"images": [
+			"/images/products/tiered-maxi-dress-1.jpg",
+			"/images/products/tiered-maxi-dress-2.jpg"
+		],
+		"imageAlt": "Model wearing the Tiered Cotton Maxi Dress",
+		"colours": [
+			{ "id": "mustard", "name": "Mustard", "hex": "#D4A437" },
+			{ "id": "white", "name": "White", "hex": "#F5F3EE" }
+		],
+		"sizes": [
+			{ "size": "XS", "stock": 5 },
+			{ "size": "S", "stock": 9 },
+			{ "size": "M", "stock": 11 },
+			{ "size": "L", "stock": 6 },
+			{ "size": "XL", "stock": 4 },
+			{ "size": "XXL", "stock": 2 }
+		],
+		"bestseller": false
+	},
+	{
+		"id": "ribbed-tank",
+		"brand": "Kiro",
+		"name": "Ribbed Cotton Tank",
+		"category": "tops",
+		"price": 499,
+		"mrp": 799,
+		"images": ["/images/products/ribbed-tank-1.jpg", "/images/products/ribbed-tank-2.jpg"],
+		"imageAlt": "Model wearing the Ribbed Cotton Tank",
+		"colours": [
+			{ "id": "white", "name": "White", "hex": "#F5F3EE" },
+			{ "id": "black", "name": "Black", "hex": "#1A1A1A" },
+			{ "id": "olive", "name": "Olive", "hex": "#6B6B3A" }
+		],
+		"sizes": [
+			{ "size": "XS", "stock": 20 },
+			{ "size": "S", "stock": 25 },
+			{ "size": "M", "stock": 25 },
+			{ "size": "L", "stock": 18 },
+			{ "size": "XL", "stock": 10 },
+			{ "size": "XXL", "stock": 6 }
+		],
+		"bestseller": false
+	},
+	{
+		"id": "oversized-graphic-tee",
+		"brand": "Oddment",
+		"name": "Oversized Graphic Tee",
+		"category": "tops",
+		"price": 699,
+		"mrp": 999,
+		"images": [
+			"/images/products/oversized-graphic-tee-1.jpg",
+			"/images/products/oversized-graphic-tee-2.jpg"
+		],
+		"imageAlt": "Model wearing the Oversized Graphic Tee",
+		"colours": [
+			{ "id": "black", "name": "Black", "hex": "#1A1A1A" },
+			{ "id": "grey", "name": "Heather Grey", "hex": "#9A9A9A" }
+		],
+		"sizes": [
+			{ "size": "S", "stock": 14 },
+			{ "size": "M", "stock": 20 },
+			{ "size": "L", "stock": 16 },
+			{ "size": "XL", "stock": 8 },
+			{ "size": "XXL", "stock": 0 }
+		],
+		"bestseller": true
+	},
+	{
+		"id": "wide-leg-trousers",
+		"brand": "Northbound",
+		"name": "Wide-Leg Pleated Trousers",
+		"category": "bottoms",
+		"price": 1799,
+		"mrp": 2999,
+		"images": [
+			"/images/products/wide-leg-trousers-1.jpg",
+			"/images/products/wide-leg-trousers-2.jpg"
+		],
+		"imageAlt": "Model wearing the Wide-Leg Pleated Trousers",
+		"colours": [
+			{ "id": "camel", "name": "Camel", "hex": "#C19A6B" },
+			{ "id": "charcoal", "name": "Charcoal", "hex": "#36454F" }
+		],
+		"sizes": [
+			{ "size": "XS", "stock": 3 },
+			{ "size": "S", "stock": 8 },
+			{ "size": "M", "stock": 10 },
+			{ "size": "L", "stock": 7 },
+			{ "size": "XL", "stock": 2 },
+			{ "size": "XXL", "stock": 0 }
+		],
+		"bestseller": true
+	},
+	{
+		"id": "denim-cargo",
+		"brand": "Oddment",
+		"name": "Relaxed Denim Cargos",
+		"category": "bottoms",
+		"price": 2299,
+		"mrp": 3299,
+		"images": ["/images/products/denim-cargo-1.jpg", "/images/products/denim-cargo-2.jpg"],
+		"imageAlt": "Model wearing the Relaxed Denim Cargos",
+		"colours": [{ "id": "indigo", "name": "Indigo", "hex": "#3F5277" }],
+		"sizes": [
+			{ "size": "S", "stock": 6 },
+			{ "size": "M", "stock": 9 },
+			{ "size": "L", "stock": 9 },
+			{ "size": "XL", "stock": 5 },
+			{ "size": "XXL", "stock": 3 }
+		],
+		"bestseller": false
+	},
+	{
+		"id": "pleated-midi-skirt",
+		"brand": "Saffron Street",
+		"name": "Pleated Midi Skirt",
+		"category": "bottoms",
+		"price": 1499,
+		"mrp": 2499,
+		"images": [
+			"/images/products/pleated-midi-skirt-1.jpg",
+			"/images/products/pleated-midi-skirt-2.jpg"
+		],
+		"imageAlt": "Model wearing the Pleated Midi Skirt",
+		"colours": [
+			{ "id": "rust", "name": "Rust", "hex": "#B7472A" },
+			{ "id": "forest", "name": "Forest", "hex": "#2E5339" }
+		],
+		"sizes": [
+			{ "size": "XS", "stock": 5 },
+			{ "size": "S", "stock": 7 },
+			{ "size": "M", "stock": 0 },
+			{ "size": "L", "stock": 6 },
+			{ "size": "XL", "stock": 3 }
+		],
+		"bestseller": false
+	},
+	{
+		"id": "wool-overcoat",
+		"brand": "Northbound",
+		"name": "Longline Wool Overcoat",
+		"category": "outerwear",
+		"price": 5499,
+		"mrp": 8999,
+		"images": ["/images/products/wool-overcoat-1.jpg", "/images/products/wool-overcoat-2.jpg"],
+		"imageAlt": "Model wearing the Longline Wool Overcoat",
+		"colours": [
+			{ "id": "camel", "name": "Camel", "hex": "#C19A6B" },
+			{ "id": "black", "name": "Black", "hex": "#1A1A1A" }
+		],
+		"sizes": [
+			{ "size": "S", "stock": 3 },
+			{ "size": "M", "stock": 5 },
+			{ "size": "L", "stock": 4 },
+			{ "size": "XL", "stock": 1 }
+		],
+		"bestseller": true
+	},
+	{
+		"id": "cropped-denim-jacket",
+		"brand": "Kiro",
+		"name": "Cropped Denim Jacket",
+		"category": "outerwear",
+		"price": 2499,
+		"mrp": 3999,
+		"images": [
+			"/images/products/cropped-denim-jacket-1.jpg",
+			"/images/products/cropped-denim-jacket-2.jpg"
+		],
+		"imageAlt": "Model wearing the Cropped Denim Jacket",
+		"colours": [{ "id": "light-wash", "name": "Light Wash", "hex": "#8FA9C8" }],
+		"sizes": [
+			{ "size": "XS", "stock": 4 },
+			{ "size": "S", "stock": 8 },
+			{ "size": "M", "stock": 8 },
+			{ "size": "L", "stock": 5 },
+			{ "size": "XL", "stock": 0 }
+		],
+		"bestseller": false
+	},
+	{
+		"id": "quilted-puffer",
+		"brand": "Tidewell",
+		"name": "Quilted Puffer Jacket",
+		"category": "outerwear",
+		"price": 3999,
+		"mrp": 6499,
+		"images": ["/images/products/quilted-puffer-1.jpg", "/images/products/quilted-puffer-2.jpg"],
+		"imageAlt": "Model wearing the Quilted Puffer Jacket",
+		"colours": [
+			{ "id": "black", "name": "Black", "hex": "#1A1A1A" },
+			{ "id": "cream", "name": "Cream", "hex": "#EFE6D2" }
+		],
+		"sizes": [
+			{ "size": "S", "stock": 4 },
+			{ "size": "M", "stock": 6 },
+			{ "size": "L", "stock": 6 },
+			{ "size": "XL", "stock": 3 },
+			{ "size": "XXL", "stock": 2 }
+		],
+		"bestseller": false
+	},
+	{
+		"id": "canvas-tote",
+		"brand": "Loom & Lark",
+		"name": "Heavy Canvas Tote",
+		"category": "accessories",
+		"price": 599,
+		"mrp": 899,
+		"images": ["/images/products/canvas-tote-1.jpg", "/images/products/canvas-tote-2.jpg"],
+		"imageAlt": "Natural canvas tote bag carried on the shoulder",
+		"colours": [{ "id": "natural", "name": "Natural", "hex": "#E3D5B8" }],
+		"sizes": [{ "size": "ONE", "stock": 30 }],
+		"bestseller": true
+	},
+	{
+		"id": "silk-scarf",
+		"brand": "Mehr",
+		"name": "Printed Silk Scarf",
+		"category": "accessories",
+		"price": 899,
+		"mrp": 1499,
+		"images": ["/images/products/silk-scarf-1.jpg", "/images/products/silk-scarf-2.jpg"],
+		"imageAlt": "Printed silk scarf tied at the neck",
+		"colours": [
+			{ "id": "coral", "name": "Coral Print", "hex": "#FF6F61" },
+			{ "id": "teal", "name": "Teal Print", "hex": "#2A7F7F" }
+		],
+		"sizes": [{ "size": "ONE", "stock": 12 }],
+		"bestseller": false
+	},
+	{
+		"id": "knit-beanie",
+		"brand": "Tidewell",
+		"name": "Chunky Knit Beanie",
+		"category": "accessories",
+		"price": 399,
+		"mrp": 699,
+		"images": ["/images/products/knit-beanie-1.jpg", "/images/products/knit-beanie-2.jpg"],
+		"imageAlt": "Model wearing the Chunky Knit Beanie",
+		"colours": [
+			{ "id": "oat", "name": "Oat", "hex": "#D8CBB0" },
+			{ "id": "rust", "name": "Rust", "hex": "#B7472A" }
+		],
+		"sizes": [{ "size": "ONE", "stock": 7 }],
+		"bestseller": false
+	}
+]

@@ -1,0 +1,60 @@
+[
+	{
+		"code": "WELCOME10",
+		"title": "10% off, up to ₹150",
+		"description": "A small hello for your first Stylicious order.",
+		"type": "percent",
+		"value": 10,
+		"maxDiscount": 150,
+		"minOrder": 499,
+		"expiresAt": "2027-12-31T23:59:59+05:30"
+	},
+	{
+		"code": "FLAT200",
+		"title": "Flat ₹200 off",
+		"description": "₹200 off any order of ₹999 or more.",
+		"type": "flat",
+		"value": 200,
+		"minOrder": 999,
+		"expiresAt": "2027-12-31T23:59:59+05:30"
+	},
+	{
+		"code": "STYLE15",
+		"title": "15% off, up to ₹300",
+		"description": "15% off your bag, capped at ₹300.",
+		"type": "percent",
+		"value": 15,
+		"maxDiscount": 300,
+		"minOrder": 999,
+		"expiresAt": "2027-12-31T23:59:59+05:30"
+	},
+	{
+		"code": "BIG500",
+		"title": "Flat ₹500 off",
+		"description": "For the big hauls: ₹500 off orders of ₹3,000 or more.",
+		"type": "flat",
+		"value": 500,
+		"minOrder": 3000,
+		"expiresAt": "2027-12-31T23:59:59+05:30"
+	},
+	{
+		"code": "LUXE20",
+		"title": "20% off, up to ₹1,500",
+		"description": "Our biggest deal, for orders of ₹7,500 or more.",
+		"type": "percent",
+		"value": 20,
+		"maxDiscount": 1500,
+		"minOrder": 7500,
+		"expiresAt": "2027-12-31T23:59:59+05:30"
+	},
+	{
+		"code": "FEST50",
+		"title": "50% off, up to ₹1,000",
+		"description": "The festive sale. It was fun while it lasted.",
+		"type": "percent",
+		"value": 50,
+		"maxDiscount": 1000,
+		"minOrder": 0,
+		"expiresAt": "2026-12-12T23:59:59+05:30"
+	}
+]
