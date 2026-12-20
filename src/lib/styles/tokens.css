@@ -1,0 +1,89 @@
+/*
+ * Design tokens for Stylicious.
+ * Every colour, size and duration in the app comes from here, so the look
+ * can be tuned in one place. Values come from the Stylicious UI design doc.
+ */
+:root {
+	/* ---------- Colour ---------- */
+	--night: #121214; /* page background, under the grid */
+	--surface: #1c1c21; /* cards, panels, header, footer */
+	--surface-raised: #26262d; /* sheets, dialogs, hovered/selected cards */
+	--grid-yellow: #f6e7a1; /* grid lines and focus ring only */
+	--cream: #f4efe6; /* main text, illustration outlines */
+	--cream-muted: #a39e96; /* secondary text, struck MRP (6.4:1 on --surface) */
+	--coral: #ff5a4e; /* brand, primary buttons, errors */
+	/* Lighter coral for small text: stays above 4.5:1 even on --surface-raised,
+	   where plain --coral drops to about 4.9:1. */
+	--coral-ink: #ff7a70;
+	/* Text on coral buttons. Cream on coral is only ~2.7:1 (fails AA);
+	   near-black on coral is ~6:1. */
+	--on-coral: var(--night);
+	--note-green: #7cc49b; /* savings and discount amounts */
+	--bank-blue: #4c8dff; /* success accents */
+	--line: #33333b; /* dividers, input borders */
+
+	/* ---------- Type ---------- */
+	--font-display: 'Fraunces Variable', Georgia, serif;
+	--font-body: 'Manrope Variable', system-ui, sans-serif;
+
+	--text-xs: 0.75rem; /* 12px */
+	--text-sm: 0.875rem; /* 14px */
+	--text-md: 1rem; /* 16px */
+	--text-lg: 1.25rem; /* 20px */
+	--text-xl: 1.75rem; /* 28px */
+	--text-2xl: 2.5rem; /* 40px */
+	--text-3xl: 4rem; /* 64px */
+
+	/* ---------- Spacing (4px grid) ---------- */
+	--space-1: 4px;
+	--space-2: 8px;
+	--space-3: 12px;
+	--space-4: 16px;
+	--space-5: 24px;
+	--space-6: 32px;
+	--space-7: 48px;
+	--space-8: 64px;
+
+	/* ---------- Shape and depth ---------- */
+	--radius-input: 6px;
+	--radius-card: 14px;
+	--radius-sheet: 24px;
+	--radius-pill: 999px;
+	--shadow-lifted: 0 12px 28px rgb(0 0 0 / 50%);
+
+	/* ---------- Motion ---------- */
+	--dur-fast: 150ms;
+	--dur-base: 250ms;
+	--dur-slow: 400ms;
+	--ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+	--ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+	/* ---------- Layout ---------- */
+	--header-height: 56px;
+	--footer-height: 40px;
+	--content-max: 1200px;
+	--gutter: var(--space-4);
+	--tap-target: 44px;
+}
+
+@media (min-width: 600px) {
+	:root {
+		--gutter: var(--space-5);
+	}
+}
+
+@media (min-width: 1024px) {
+	:root {
+		--header-height: 64px;
+	}
+}
+
+/* Reduced motion: zero every duration token, so any component that uses
+   the tokens stops animating without extra code. */
+@media (prefers-reduced-motion: reduce) {
+	:root {
+		--dur-fast: 0ms;
+		--dur-base: 0ms;
+		--dur-slow: 0ms;
+	}
+}
