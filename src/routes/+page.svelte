@@ -26,8 +26,7 @@
 	let products = $state<Product[] | null>(null); // null while loading
 	let loadError = $state(false);
 
-	// A fresh copy, so clearing filters never shares arrays with NO_FILTERS.
-	let filters = $state<ListingFilters>({ ...NO_FILTERS, categories: [] });
+	let filters = $state<ListingFilters>({ ...NO_FILTERS });
 	let sort = $state<SortKey>('featured');
 
 	let selected = $state<Product | null>(null);
@@ -62,7 +61,7 @@
 	});
 
 	function clearFilters() {
-		filters = { ...NO_FILTERS, categories: [] };
+		filters = { ...NO_FILTERS };
 	}
 
 	function openVariants(product: Product, from?: HTMLElement) {
@@ -77,7 +76,7 @@
 	$effect(() => {
 		if (!ui.showSaved || products === null) return;
 		ui.showSaved = false;
-		filters = { ...NO_FILTERS, categories: [], saved: true };
+		filters = { ...NO_FILTERS, saved: true };
 		requestAnimationFrame(() =>
 			document.getElementById('collection-title')?.scrollIntoView({ block: 'start' })
 		);

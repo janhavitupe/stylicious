@@ -42,8 +42,8 @@ export const PRICE_BANDS: Record<PriceBand, { label: string; min: Rupees; max: R
 };
 
 export interface ListingFilters {
-	/** Empty means "all categories". Several can be on at once (OR). */
-	categories: Category[];
+	/** One category at a time; null means all of them. */
+	category: Category | null;
 	/** One shape at a time: "show me what flatters a pear shape". */
 	bodyType: BodyType | null;
 	priceBand: PriceBand | null;
@@ -53,7 +53,7 @@ export interface ListingFilters {
 }
 
 export const NO_FILTERS: ListingFilters = {
-	categories: [],
+	category: null,
 	bodyType: null,
 	priceBand: null,
 	query: '',
@@ -62,7 +62,7 @@ export const NO_FILTERS: ListingFilters = {
 
 export function hasActiveFilters(filters: ListingFilters): boolean {
 	return (
-		filters.categories.length > 0 ||
+		filters.category !== null ||
 		filters.bodyType !== null ||
 		filters.priceBand !== null ||
 		filters.query.trim() !== '' ||
@@ -84,9 +84,7 @@ export function filterProducts(
 
 	return products.filter((product) => {
 		if (filters.saved && !wishlist.includes(product.id)) return false;
-		if (filters.categories.length > 0 && !filters.categories.includes(product.category)) {
-			return false;
-		}
+		if (filters.category && product.category !== filters.category) return false;
 		if (filters.bodyType && !product.bodyTypes.includes(filters.bodyType)) {
 			return false;
 		}

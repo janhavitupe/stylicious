@@ -41,16 +41,14 @@
 	const sortKeys = Object.keys(SORT_LABELS) as SortKey[];
 
 	let activeCount = $derived(
-		filters.categories.length + (filters.bodyType ? 1 : 0) + (filters.priceBand ? 1 : 0)
+		(filters.category ? 1 : 0) + (filters.bodyType ? 1 : 0) + (filters.priceBand ? 1 : 0)
 	);
 
+	// Every group is single-choice: tapping the active chip turns it off again.
 	function toggleCategory(category: Category) {
-		filters.categories = filters.categories.includes(category)
-			? filters.categories.filter((c) => c !== category)
-			: [...filters.categories, category];
+		filters.category = filters.category === category ? null : category;
 	}
 
-	// Body type and price are single-choice: tapping the active chip turns it off.
 	function toggleBodyType(bodyType: BodyType) {
 		filters.bodyType = filters.bodyType === bodyType ? null : bodyType;
 	}
@@ -102,10 +100,7 @@
 			<span id="filter-category" class="group-label">Category</span>
 			<div class="chips">
 				{#each categories as category (category)}
-					<Chip
-						selected={filters.categories.includes(category)}
-						onclick={() => toggleCategory(category)}
-					>
+					<Chip selected={filters.category === category} onclick={() => toggleCategory(category)}>
 						{CATEGORY_LABELS[category]}
 					</Chip>
 				{/each}

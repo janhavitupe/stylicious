@@ -68,14 +68,11 @@ describe('filterProducts', () => {
 		expect(filterProducts(ALL, NO_FILTERS, ['coat'])).toEqual(ALL);
 	});
 
-	it('filters by one or more categories', () => {
-		expect(ids(filterProducts(ALL, { ...NO_FILTERS, categories: ['dresses'] }))).toEqual([
+	it('filters by one category at a time', () => {
+		expect(ids(filterProducts(ALL, { ...NO_FILTERS, category: 'dresses' }))).toEqual([
 			'wrap-dress'
 		]);
-		expect(ids(filterProducts(ALL, { ...NO_FILTERS, categories: ['tops', 'outerwear'] }))).toEqual([
-			'tee',
-			'coat'
-		]);
+		expect(ids(filterProducts(ALL, { ...NO_FILTERS, category: 'outerwear' }))).toEqual(['coat']);
 	});
 
 	it('filters by body type, keeping accessories that suit every shape', () => {
