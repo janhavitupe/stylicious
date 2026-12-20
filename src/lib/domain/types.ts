@@ -42,6 +42,31 @@ export interface Product {
 	bestseller: boolean;
 }
 
+// ---------- Bag ----------
+
+/**
+ * What the bag stores (and what is saved to localStorage): only ids and qty.
+ * Prices are looked up from the catalogue every time, so a saved bag can never
+ * show an out-of-date price.
+ */
+export interface BagItem {
+	/** productId:colourId:size, so the same variant always maps to one line. */
+	lineId: string;
+	productId: string;
+	colourId: string;
+	size: Size;
+	qty: number;
+}
+
+/** A bag item joined with its product: everything a bag row needs to render. */
+export interface BagLine extends BagItem {
+	product: Product;
+	colour: Colour;
+	price: Rupees;
+	mrp: Rupees;
+	maxQty: number;
+}
+
 // ---------- Pricing ----------
 
 /** The minimum a bag line needs for price maths. */
